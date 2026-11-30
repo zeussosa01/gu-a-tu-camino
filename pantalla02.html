@@ -49,6 +49,156 @@ html.large-text {
     font-size: 120%;
 }
 
+/* ===== NUEVA PANTALLA DE BIENVENIDA ===== */
+
+.welcome-forest {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 90px 16px 35px;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.65), transparent 38%),
+        linear-gradient(180deg, #65c8ed 0%, #b9e8f1 30%, #7fcb70 65%, #276c3c 100%);
+}
+
+/* Árboles y vegetación */
+.welcome-forest::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 5% 15%, #23713b 0 9%, transparent 10%),
+        radial-gradient(ellipse at 95% 12%, #287b3c 0 12%, transparent 13%),
+        radial-gradient(ellipse at 0% 55%, #398d43 0 13%, transparent 14%),
+        radial-gradient(ellipse at 100% 53%, #398d43 0 14%, transparent 15%),
+        linear-gradient(90deg, rgba(20,76,39,.55), transparent 22%, transparent 78%, rgba(20,76,39,.55));
+}
+
+/* Camino que se pierde en el bosque */
+.welcome-forest::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    height: 65%;
+    background: linear-gradient(180deg, #e9c78b, #c99557);
+    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+    opacity: .95;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+}
+
+.welcome-title {
+    display: inline-block;
+    padding: 12px 28px;
+    color: #173c50;
+    background: linear-gradient(#ffe5a8, #d99b48);
+    border: 5px solid #9b5b25;
+    border-radius: 22px;
+    box-shadow: 0 7px 0 #75431e;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    text-shadow: 2px 3px white;
+}
+
+.welcome-message {
+    max-width: 760px;
+    margin: 18px auto;
+    padding: 16px 24px;
+    border: 4px solid #f0c879;
+    border-radius: 45px;
+    background: #fff4d9;
+    color: #173746;
+    font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 6px 12px #174b3540;
+}
+
+.welcome-characters {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 330px;
+    margin: 12px auto;
+}
+
+.welcome-characters img {
+    max-height: 390px;
+    width: auto;
+    max-width: 48%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 5px #173c3c66);
+}
+
+.welcome-question {
+    margin: 18px auto;
+    padding: 16px;
+    max-width: 850px;
+    border: 5px solid #9b5b25;
+    border-radius: 22px;
+    background: linear-gradient(#ffe9ae, #e8b75e);
+    color: #542477;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 1000;
+    line-height: 1.15;
+    text-align: center;
+    text-shadow: 2px 2px white;
+    box-shadow: 0 7px 0 #75431e;
+}
+
+.welcome-start {
+    display: block;
+    width: min(100%, 680px);
+    margin: 22px auto 0;
+    padding: 20px 18px;
+    border: 5px solid #d5f4a0;
+    border-radius: 60px;
+    background: linear-gradient(180deg, #54d900, #168b19);
+    color: white;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    font-weight: 1000;
+    text-shadow: 2px 3px #155b16;
+    box-shadow: 0 8px 0 #145b24, 0 12px 20px #143d2b66;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.welcome-start:hover {
+    transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+    .welcome-forest {
+        padding: 90px 12px 30px;
+    }
+
+    .welcome-characters {
+        min-height: 260px;
+    }
+
+    .welcome-characters img {
+        max-height: 290px;
+        max-width: 49%;
+    }
+
+    .welcome-message {
+        padding: 13px 17px;
+    }
+}
+
     </style>
 </head>
 <body class="magical-bg min-h-screen text-slate-700 flex flex-col justify-between relative">
@@ -88,51 +238,60 @@ html.large-text {
         A+
     </button>
 </div>
+<main class="container mx-auto px-4 py-8 max-w-4xl z-10 flex-grow flex flex-col justify-center items-center"></main>
 <!-- ================= PANTALLA 1: PRESENTACIÓN DE ZEUS ================= -->
 
 <!-- ================= PANTALLA PRINCIPAL: GUÍA TU CAMINO ================= -->
+
+<!-- ================= PANTALLA PRINCIPAL: BIENVENIDA ================= -->
+
 <section id="screen-welcome" class="screen w-full">
-    <div class="glass-panel rounded-3xl p-5 sm:p-7 text-center max-w-md mx-auto">
+    <div class="welcome-forest">
 
+        <div class="welcome-content text-center">
 
+            <!-- PRESENTACIÓN DE ZEUS -->
+            <h1 class="welcome-title speech-target">
+                ¡Hola, soy Zeus!
+            </h1>
 
-        <!-- Imagen de Zeus y su perro guía -->
-        <div class="flex justify-center items-center gap-2 my-4">
-            <img src="zeus.png"
-                 alt="Zeus"
-                 class="w-44 sm:w-52 h-auto object-contain">
+            <p class="welcome-message speech-target">
+                Tengo discapacidad visual y me encanta aprender, jugar y descubrir el mundo.
+            </p>
 
-            <img src="perro.png"
-                 alt="Perro guía schnauzer"
-                 class="w-28 sm:w-32 h-auto object-contain">
+            <!-- PERSONAJES ORIGINALES -->
+            <div class="welcome-characters">
+
+                <img src="zeus.png"
+                     alt="Zeus con su bastón"
+                     class="speech-target">
+
+                <img src="perro.png"
+                     alt="Perro guía schnauzer de Zeus"
+                     class="speech-target">
+
+            </div>
+
+            <!-- MENSAJE DE SUS COMPAÑEROS -->
+            <p class="welcome-message speech-target">
+                En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de camino!
+            </p>
+
+            <!-- PREGUNTA PRINCIPAL -->
+            <h2 class="welcome-question speech-target">
+                ¿CREES QUE PUEDES DESCUBRIR LO QUE NO SE VE?
+            </h2>
+
+            <!-- BOTÓN PARA COMENZAR -->
+            <button onclick="goToScreen('screen-map')"
+                    class="welcome-start speech-target">
+                ▶ ¡EMPECEMOS LA AVENTURA!
+            </button>
+
         </div>
-
-        <!-- Presentación -->
-        <h2 class="text-3xl sm:text-4xl font-bold text-blue-600 mb-3 speech-target">
-            ¡Hola! Soy Zeus
-        </h2>
-
-        <p class="text-lg text-slate-700 leading-relaxed mb-5 speech-target">
-            Tengo discapacidad visual. Me encanta aprender, jugar y descubrir el mundo.
-        </p>
-
-        <!-- Frase principal -->
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-700 mb-3 leading-snug speech-target">
-            ¿CREES QUE LO HAS VISTO TODO?
-        </h2>
-
-        <p class="text-lg text-slate-600 font-medium mb-6 speech-target">
-            ¡Prepárate para descubrir una experiencia diferente!
-        </p>
-
-        <!-- Botón para comenzar -->
-        <button onclick="goToScreen('screen-map')"
-                class="speech-target w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-xl sm:text-2xl px-5 py-5 rounded-2xl shadow-xl transition transform hover:scale-105 cursor-pointer">
-            ▶ ¡EMPIEZA LA AVENTURA!
-        </button>
-
     </div>
 </section>
+
 
 
 
