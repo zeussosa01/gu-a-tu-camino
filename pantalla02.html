@@ -44,22 +44,11 @@
             .screen.hidden {
             display: none !important;
         }
-        /* AUMENTO DE LETRA */
-#screen-welcome.large-text h1 {
-    font-size: 3.5rem;
+        /* AUMENTO DE LETRA EN TODO EL VIDEOJUEGO */
+html.large-text {
+    font-size: 120%;
 }
 
-#screen-welcome.large-text h2 {
-    font-size: 2.2rem;
-}
-
-#screen-welcome.large-text p {
-    font-size: 1.4rem;
-}
-
-#screen-welcome.large-text button {
-    font-size: 1.5rem;
-}
     </style>
 </head>
 <body class="magical-bg min-h-screen text-slate-700 flex flex-col justify-between relative">
@@ -105,10 +94,7 @@
 <section id="screen-welcome" class="screen w-full">
     <div class="glass-panel rounded-3xl p-5 sm:p-7 text-center max-w-md mx-auto">
 
-        <!-- Título del videojuego -->
-        <h1 class="text-4xl sm:text-5xl font-bold text-blue-600 mb-3 speech-target">
-            GUÍA TU CAMINO
-        </h1>
+
 
         <!-- Imagen de Zeus y su perro guía -->
         <div class="flex justify-center items-center gap-2 my-4">
@@ -480,14 +466,14 @@
             }
         }
         function toggleFontSize() {
-    const welcomeScreen = document.getElementById('screen-welcome');
     const fontButton = document.getElementById('font-size-btn');
 
-    const isActive = welcomeScreen.classList.toggle('large-text');
+    const isActive = document.documentElement.classList.toggle('large-text');
 
     fontButton.innerText = isActive ? 'A-' : 'A+';
     fontButton.setAttribute('aria-pressed', isActive);
 }
+
 
         function speakText(text) {
             if (!accessibilityActive) return;
