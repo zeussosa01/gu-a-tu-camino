@@ -268,8 +268,9 @@ html.large-text #main-title {
 
     <!-- Pie de Página Fijo -->
     <footer class="w-full text-center py-2 text-gray-500 font-bold text-xs sm:text-sm">
-        <p>Aventura Accesible - Para Estudiantes de Primaria ❤️</p>
-    </footer>
+    <p>Una aventura accesible para todos ❤️</p>
+</footer>
+
 
     <!-- Scripts de Lógica y Accesibilidad Ajustados -->
     <script>
@@ -369,7 +370,7 @@ fontSizeBtn.addEventListener('click', () => {
     "En el centro de la pantalla aparece el título Guía Tu Camino. " +
     "Debajo se encuentra la imagen de Zeus junto a su perro guía. " +
     "Más abajo encontrarás el botón Empieza la aventura, que te llevará a la siguiente pantalla del videojuego. " +
-    "Al final aparece el mensaje: Aventura Accesible, para estudiantes de primaria. " +
+    "Al final aparece el mensaje: Una aventura accesible para todos. " +
     "Puedes explorar los elementos de la pantalla y utilizar las opciones de accesibilidad para facilitar tu experiencia.";
             
             speechUtterance = new SpeechSynthesisUtterance(instructions);
@@ -467,9 +468,8 @@ fontSizeBtn.addEventListener('click', () => {
 startBtn.addEventListener('click', () => {
 
     if (readAloudActive) {
-        speak("¡Has pulsado Empieza la aventura ruth!");
-    }
-
+    speak("Has pulsado Empieza la aventura.");
+}
     playSelectionSound();
 
     setTimeout(() => {
