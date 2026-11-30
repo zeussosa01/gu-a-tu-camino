@@ -44,6 +44,22 @@
             .screen.hidden {
             display: none !important;
         }
+        /* AUMENTO DE LETRA */
+#screen-welcome.large-text h1 {
+    font-size: 3.5rem;
+}
+
+#screen-welcome.large-text h2 {
+    font-size: 2.2rem;
+}
+
+#screen-welcome.large-text p {
+    font-size: 1.4rem;
+}
+
+#screen-welcome.large-text button {
+    font-size: 1.5rem;
+}
     </style>
 </head>
 <body class="magical-bg min-h-screen text-slate-700 flex flex-col justify-between relative">
@@ -67,51 +83,71 @@
         </div>
     </div>
 
-    <!-- ACCESSIBILITY BAR (Fixed Top Right) -->
-    <div class="absolute top-4 right-4 z-50 flex items-center gap-2">
-        <button id="accessibility-btn" onclick="toggleAccessibility()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-2 rounded-full shadow-lg transition transform hover:scale-105 flex items-center gap-2 border-2 border-white cursor-pointer">
-            <span id="accessibility-icon">♿</span> 
-            <span id="accessibility-text">ACCESIBILIDAD (OFF)</span>
-        </button>
-    </div>
+  <!-- BARRA DE ACCESIBILIDAD -->
+<div class="fixed top-3 right-3 z-50 flex items-center gap-2">
+    <button id="accessibility-btn"
+            onclick="toggleAccessibility()"
+            class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3 py-2 rounded-full shadow-lg border-2 border-white text-sm">
+        <span id="accessibility-icon">♿</span>
+<span id="accessibility-text">ACCESIBILIDAD</span>
+    </button>
 
-    <main class="container mx-auto px-4 py-8 max-w-4xl z-10 flex-grow flex flex-col justify-center items-center">
-
-      
+    <button id="font-size-btn"
+            onclick="toggleFontSize()"
+            aria-pressed="false"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-full shadow-lg border-2 border-white text-lg">
+        A+
+    </button>
+</div>
 <!-- ================= PANTALLA 1: PRESENTACIÓN DE ZEUS ================= -->
+
+<!-- ================= PANTALLA PRINCIPAL: GUÍA TU CAMINO ================= -->
 <section id="screen-welcome" class="screen w-full">
-    <div class="glass-panel rounded-3xl p-6 md:p-10 text-center max-w-2xl mx-auto">
+    <div class="glass-panel rounded-3xl p-5 sm:p-7 text-center max-w-md mx-auto">
 
-        <!-- Imagen original de Zeus -->
-        <div class="my-6 flex justify-center">
-            <img src="zeus.png"
-                 alt="Zeus y su perro guía"
-                 class="mx-auto max-w-full w-64 h-auto rounded-2xl shadow-lg">
-        </div>
-
-        <h1 class="text-5xl md:text-6xl font-bold text-blue-600 mb-4 speech-target">
-            ¡Hola! Soy Zeus. 👋
+        <!-- Título del videojuego -->
+        <h1 class="text-4xl sm:text-5xl font-bold text-blue-600 mb-3 speech-target">
+            GUÍA TU CAMINO
         </h1>
 
-        <p class="text-lg md:text-xl text-slate-600 mb-6 leading-relaxed speech-target">
-            Tengo Discapacidad Visual y me encanta aprender, jugar y descubrir cosas nuevas. ¡Y junto a mi perro guía estoy listo para esta gran aventura!
-        </p>
+        <!-- Imagen de Zeus y su perro guía -->
+        <div class="flex justify-center items-center gap-2 my-4">
+            <img src="zeus.png"
+                 alt="Zeus"
+                 class="w-44 sm:w-52 h-auto object-contain">
 
-        <h2 class="text-2xl md:text-3xl font-extrabold text-purple-700 mb-3 tracking-wide leading-snug speech-target">
-            ¿Y SI EL MUNDO FUERA MUCHO MÁS DE LO QUE PUEDES VER?
+            <img src="perro.png"
+                 alt="Perro guía schnauzer"
+                 class="w-28 sm:w-32 h-auto object-contain">
+        </div>
+
+        <!-- Presentación -->
+        <h2 class="text-3xl sm:text-4xl font-bold text-blue-600 mb-3 speech-target">
+            ¡Hola! Soy Zeus
         </h2>
 
-        <p class="text-base md:text-lg text-slate-600 font-medium mb-6 speech-target">
-            Descubre, explora y conoce nuevas formas de experimentar el mundo.
+        <p class="text-lg text-slate-700 leading-relaxed mb-5 speech-target">
+            Tengo discapacidad visual. Me encanta aprender, jugar y descubrir el mundo.
         </p>
 
+        <!-- Frase principal -->
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-purple-700 mb-3 leading-snug speech-target">
+            ¿CREES QUE LO HAS VISTO TODO?
+        </h2>
+
+        <p class="text-lg text-slate-600 font-medium mb-6 speech-target">
+            ¡Prepárate para descubrir una experiencia diferente!
+        </p>
+
+        <!-- Botón para comenzar -->
         <button onclick="goToScreen('screen-map')"
-                class="speech-target w-full md:w-auto bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-xl px-8 py-4 rounded-2xl shadow-xl transition transform hover:scale-105 flex items-center justify-center gap-3 mx-auto cursor-pointer">
-            🗺️ ¡ES HORA DE DESCUBRIR NUEVOS CAMINOS!
+                class="speech-target w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-xl sm:text-2xl px-5 py-5 rounded-2xl shadow-xl transition transform hover:scale-105 cursor-pointer">
+            ▶ ¡EMPIEZA LA AVENTURA!
         </button>
 
     </div>
 </section>
+
 
 
         <!-- ================= PANTALLA 2: MAPA DE NIVELES ================= -->
@@ -443,6 +479,15 @@
                 icon.style.filter = "none";
             }
         }
+        function toggleFontSize() {
+    const welcomeScreen = document.getElementById('screen-welcome');
+    const fontButton = document.getElementById('font-size-btn');
+
+    const isActive = welcomeScreen.classList.toggle('large-text');
+
+    fontButton.innerText = isActive ? 'A-' : 'A+';
+    fontButton.setAttribute('aria-pressed', isActive);
+}
 
         function speakText(text) {
             if (!accessibilityActive) return;
