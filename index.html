@@ -96,8 +96,9 @@ background-repeat: no-repeat;
         }
   /* Aumentar el tamaño del título sin modificar los botones */
 html.large-text #main-title {
-    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-size: clamp(4.5rem, 12vw, 9rem);
 }
+
  </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-6 transition-colors duration-300">
@@ -242,8 +243,15 @@ html.large-text #main-title {
 </h1>
         
 
-        <!-- Espacio reservado para el personaje principal (Sin imágenes, ilustraciones ni avatares) -->
-        <img src="logozeuss.png" alt="Zeus, personaje principal del juego">
+        <!-- Imagen del personaje principal -->
+<img
+    id="zeus-image"
+    src="logozeuss.png"
+    alt="Zeus aparece junto a su perro guía."
+    tabindex="0"
+    aria-label="Imagen de Zeus junto a su perro guía"
+>
+        
         
         
 
@@ -284,6 +292,7 @@ fontSizeBtn.addEventListener('click', () => {
         const closeAccBtn = document.getElementById('close-acc-btn');
         const startBtn = document.getElementById('start-btn');
         const mainTitle = document.getElementById('main-title');
+        const zeusImage = document.getElementById('zeus-image');
         const btnAudiodescripcion = document.getElementById('btn-audiodescripcion');
         const switchReadAloud = document.getElementById('switch-read-aloud');
         const switchSounds = document.getElementById('switch-sounds');
@@ -353,11 +362,15 @@ fontSizeBtn.addEventListener('click', () => {
             if (!synth) return;
             synth.cancel();
 
-            const instructions = "Estás en la pantalla principal de Guía Tu Camino. " +
-                "En la parte superior está el título principal. " +
-                "En el centro hay un espacio reservado para la imagen de tu personaje. " +
-                "Y abajo se encuentra el botón de color azul que dice: Empieza la aventura. " +
-                "Puedes abrir las opciones de accesibilidad arriba a la derecha para configurar los sonidos o activar la lectura por voz.";
+            const instructions = "Estás en la pantalla principal del videojuego Guía Tu Camino. " +
+    "En la parte superior encontrarás dos botones. " +
+    "El primero es el botón de Accesibilidad, donde puedes configurar las ayudas de voz, los efectos de sonido, el volumen, la velocidad de la voz y el alto contraste. " +
+    "A su lado está el botón Aumentar letra, que permite ampliar el tamaño del título. " +
+    "En el centro de la pantalla aparece el título Guía Tu Camino. " +
+    "Debajo se encuentra la imagen de Zeus junto a su perro guía. " +
+    "Más abajo encontrarás el botón Empieza la aventura, que te llevará a la siguiente pantalla del videojuego. " +
+    "Al final aparece el mensaje: Aventura Accesible, para estudiantes de primaria. " +
+    "Puedes explorar los elementos de la pantalla y utilizar las opciones de accesibilidad para facilitar tu experiencia.";
             
             speechUtterance = new SpeechSynthesisUtterance(instructions);
             speechUtterance.lang = 'es-MX';
@@ -443,6 +456,7 @@ fontSizeBtn.addEventListener('click', () => {
 
         // Registrar lecturas interactivas de botones (Solo hablarán si readAloudActive es true)
         addAccessibilityNarrator(mainTitle, "Título del juego: Guía tu camino.", "Has seleccionado el título principal: Guía tu camino.");
+        addAccessibilityNarrator(zeusImage, "Imagen de Zeus junto a su perro guía.", "Has seleccionado la imagen de Zeus junto a su perro guía.");
         addAccessibilityNarrator(startBtn, "Botón: Empieza la aventura.", "Has seleccionado el botón Empieza la aventura.");
         addAccessibilityNarrator(accBtn, "Botón de ayuda y accesibilidad.", "Has seleccionado el botón de opciones de ayuda visual y auditiva.");
         addAccessibilityNarrator(btnHighContrast, "Botón de alto contraste.", "Has seleccionado el botón para cambiar el contraste.");
