@@ -94,15 +94,16 @@ background-repeat: no-repeat;
                 transform: scale(1.05);
             }
         }
-  /* Aumentar el tamaño de los textos */
-html.large-text {
-    font-size: 20px;
-}  </style>
+  /* Aumentar el tamaño del título sin modificar los botones */
+html.large-text #main-title {
+    font-size: clamp(3.5rem, 9vw, 7rem);
+}
+ </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-6 transition-colors duration-300">
 
     <!-- Encabezado con el Botón de Accesibilidad -->
-    <header class="w-full max-w-4xl mx-auto flex justify-end items-center gap-3 relative z-50"></header>
+<header class="w-full max-w-4xl mx-auto flex justify-end items-center gap-3 relative z-50">
         <!-- Botón Accesibilidad (Fijo y estable, sin transformaciones de tamaño) -->
         <button 
             id="acc-btn" 
@@ -273,6 +274,12 @@ html.large-text {
 
         // Elementos de la UI
         const accBtn = document.getElementById('acc-btn');
+        const fontSizeBtn = document.getElementById('font-size-btn');
+
+fontSizeBtn.addEventListener('click', () => {
+    const isLarge = document.documentElement.classList.toggle('large-text');
+    fontSizeBtn.setAttribute('aria-pressed', isLarge);
+});
         const accMenu = document.getElementById('acc-menu');
         const closeAccBtn = document.getElementById('close-acc-btn');
         const startBtn = document.getElementById('start-btn');
