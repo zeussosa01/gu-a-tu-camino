@@ -94,12 +94,15 @@ background-repeat: no-repeat;
                 transform: scale(1.05);
             }
         }
-    </style>
+  /* Aumentar el tamaño de los textos */
+html.large-text {
+    font-size: 20px;
+}  </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between p-4 sm:p-6 transition-colors duration-300">
 
     <!-- Encabezado con el Botón de Accesibilidad -->
-    <header class="w-full max-w-4xl mx-auto flex justify-end items-center relative z-50">
+    <header class="w-full max-w-4xl mx-auto flex justify-end items-center gap-3 relative z-50"></header>
         <!-- Botón Accesibilidad (Fijo y estable, sin transformaciones de tamaño) -->
         <button 
             id="acc-btn" 
@@ -115,7 +118,16 @@ background-repeat: no-repeat;
             </svg>
             <span class="text-lg hidden sm:inline text-gray-700">Accesibilidad</span>
         </button>
-
+        <!-- Botón para aumentar el tamaño de letra -->
+        <button
+            id="font-size-btn"
+            class="bg-white text-[#0081A7] font-bold py-3 px-4 rounded-full shadow-lg border-2 border-[#0081A7]"
+            aria-label="Aumentar el tamaño de la letra"
+            aria-pressed="false"
+        >
+            A+
+            <span class="hidden sm:inline">Aumentar letra</span>
+        </button>
         <!-- Panel de Opciones de Accesibilidad -->
         <div 
             id="acc-menu" 
