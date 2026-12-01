@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Tu Camino - Videojuego Educativo</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Fredoka for a friendly, childish, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Custom magical forest path background styling */
+        .magical-bg {
+    background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #dcfce7 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+        
+        /* Floating nature decoration animations */
+        @keyframes floatCloud {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+        .cloud-1 { animation: floatCloud 35s linear infinite; }
+        .cloud-2 { animation: floatCloud 25s linear infinite; animation-delay: -10s; }
+        
+        @keyframes swayTree {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .sway { animation: swayTree 4s ease-in-out infinite; transform-origin: bottom center; }
+
+        /* Glassmorphism panel for readability over background */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(167, 139, 250, 0.3);
+            box-shadow: 0 10px 30px -5px rgba(109, 40, 217, 0.15);
+        }
+            .screen.hidden {
+            display: none !important;
+        }
+        /* AUMENTO DE LETRA EN TODO EL VIDEOJUEGO */
+html.large-text {
+    font-size: 120%;
+}
+
+/* ===== NUEVA PANTALLA DE BIENVENIDA ===== */
+
+.welcome-forest {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 90px 16px 35px;
+    border-radius: 0;
+    background-image: url('bosque-bienvenida.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+}
+
+.welcome-title {
+    display: inline-block;
+    padding: 12px 28px;
+    color: #173c50;
+    background: linear-gradient(#ffe5a8, #d99b48);
+    border: 5px solid #9b5b25;
+    border-radius: 22px;
+    box-shadow: 0 7px 0 #75431e;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    text-shadow: 2px 3px white;
+}
+
+.welcome-message {
+    max-width: 760px;
+    margin: 18px auto;
+    padding: 16px 24px;
+    border: 4px solid #f0c879;
+    border-radius: 45px;
+    background: #fff4d9;
+    color: #173746;
+    font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 6px 12px #174b3540;
+}
+
+.welcome-characters {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 330px;
+    margin: 12px auto;
+}
+
+
+.welcome-characters img {
+    max-height: 430px;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
+    background: transparent;
+    filter: drop-shadow(0 8px 5px #173c3c66);
+}
+
+
+.welcome-question {
+    margin: 18px auto;
+    padding: 16px;
+    max-width: 850px;
+    border: 5px solid #9b5b25;
+    border-radius: 22px;
+    background: linear-gradient(#ffe9ae, #e8b75e);
+    color: #542477;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 1000;
+    line-height: 1.15;
+    text-align: center;
+    text-shadow: 2px 2px white;
+    box-shadow: 0 7px 0 #75431e;
+}
+
+.welcome-start {
+    display: block;
+    width: min(100%, 680px);
+    margin: 22px auto 0;
+    padding: 20px 18px;
+    border: 5px solid #d5f4a0;
+    border-radius: 60px;
+    background: linear-gradient(180deg, #54d900, #168b19);
+    color: white;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    font-weight: 1000;
+    text-shadow: 2px 3px #155b16;
+    box-shadow: 0 8px 0 #145b24, 0 12px 20px #143d2b66;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.welcome-start:hover {
+    transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+    .welcome-forest {
+        width: 100%;
+        min-height: 100svh;
+        padding: 85px 14px 25px;
+        border-radius: 0;
+        box-sizing: border-box;
+    }
+
+    .welcome-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .welcome-title {
+        max-width: 100%;
+        padding: 10px 18px;
+        font-size: 2rem;
+    }
+
+    .welcome-characters {
+        min-height: 230px;
+        margin: 12px auto;
+    }
+
+    .welcome-characters img {
+    max-height: 300px;
+    max-width: 90%;
+}
+
+    .welcome-message {
+        padding: 12px 15px;
+        font-size: 1rem;
+        border-radius: 24px;
+    }
+
+    .welcome-question {
+        padding: 12px;
+        font-size: 1.35rem;
+    }
+
+    .welcome-start {
+        padding: 16px 12px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Ocultar decoraciones antiguas solo en la pantalla de bienvenida */
+body:has(#screen-welcome:not(.hidden)) .cloud-1,
+body:has(#screen-welcome:not(.hidden)) .cloud-2,
+body:has(#screen-welcome:not(.hidden)) #old-decorations {
+    display: none !important;
+}
+    </style>
+</head>
+<body class="magical-bg min-h-screen text-slate-700 flex flex-col justify-between relative">
+
+    <!-- Floating clouds in the sky -->
+    <div class="fixed top-10 left-0 text-white text-5xl opacity-80 pointer-events-none cloud-1 z-0">☁️</div>
+    <div class="fixed top-24 left-0 text-white text-4xl opacity-70 pointer-events-none cloud-2 z-0">☁️</div>
+
+    <!-- Decoración de los demás niveles -->
+<div id="old-decorations" class="fixed inset-0 pointer-events-none z-0 flex flex-col justify-between overflow-hidden opacity-30">
+        <div class="flex justify-between p-6">
+            <span class="text-6xl sway">🌲</span>
+            <span class="text-5xl sway" style="animation-delay: -1s;">🌳</span>
+            <span class="text-6xl sway" style="animation-delay: -2s;">🌲</span>
+        </div>
+        <div class="w-full h-32 bg-amber-100 rounded-t-full opacity-40 self-center"></div>
+        <div class="flex justify-between p-6">
+            <span class="text-5xl sway" style="animation-delay: -1.5s;">🌼</span>
+            <span class="text-6xl sway">🌿</span>
+            <span class="text-5xl sway" style="animation-delay: -0.5s;">🌻</span>
+        </div>
+    </div>
+
+  <!-- BARRA DE ACCESIBILIDAD -->
+<div class="fixed top-3 right-3 z-50 flex items-center gap-2">
+    <button id="accessibility-btn"
+            onclick="toggleAccessibility()"
+            class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3 py-2 rounded-full shadow-lg border-2 border-white text-sm">
+        <span id="accessibility-icon">♿</span>
+<span id="accessibility-text">ACCESIBILIDAD</span>
+    </button>
+
+    <button id="font-size-btn"
+            onclick="toggleFontSize()"
+            aria-pressed="false"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-full shadow-lg border-2 border-white text-lg">
+        A+
+    </button>
+</div>
+<main class="relative z-10 flex-grow w-full">
+<!-- ================= PANTALLA 1: PRESENTACIÓN DE ZEUS ================= -->
+
+<!-- ================= PANTALLA PRINCIPAL: GUÍA TU CAMINO ================= -->
+
+<!-- ================= PANTALLA PRINCIPAL: BIENVENIDA ================= -->
+
+<section id="screen-welcome" class="screen w-full">
+    <div class="welcome-forest">
+
+        <div class="welcome-content text-center">
+
+            <!-- PRESENTACIÓN DE ZEUS -->
+            <h1 class="welcome-title speech-target">
+                ¡Hola, soy Zeus!
+            </h1>
+
+            <p class="welcome-message speech-target">
+                Tengo discapacidad visual y me encanta aprender, jugar y descubrir el mundo.
+            </p>
+
+            <div class="welcome-characters">
+                <img
+                    src="zeus-perro-transparente.png"
+                    alt="Zeus saludando junto a su perro guía en el bosque"
+                    class="speech-target"
+                >
+            </div>
+
+            <!-- MENSAJE DE SUS COMPAÑEROS -->
+            <p class="welcome-message speech-target">
+                En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de camino!
+            </p>
+
+            <!-- PREGUNTA PRINCIPAL -->
+            <h2 class="welcome-question speech-target">
+                ¿CREES QUE PUEDES DESCUBRIR LO QUE NO SE VE?
+            </h2>
+
+            <!-- BOTÓN PARA COMENZAR -->
+            <button onclick="goToScreen('screen-map')"
+                    class="welcome-start speech-target">
+                ▶ ¡EMPECEMOS LA AVENTURA!
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+        <!-- ================= PANTALLA 2: MAPA DE NIVELES ================= -->
+        <section id="screen-map" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800 speech-target">🗺️ Mapa del Camino a la Escuela</h2>
+                    <p class="text-slate-600 mt-2 speech-target">Elige un nivel desbloqueado para continuar tu aventura</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <!-- Nivel 1 -->
+                    <button onclick="startLevel(1)" class="speech-target bg-blue-500 hover:bg-blue-600 text-white p-5 rounded-2xl shadow-lg flex items-center justify-between transition transform hover:scale-102 cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl bg-blue-400/50 p-3 rounded-xl">⭐</span>
+                            <div class="text-left">
+                                <span class="text-xs uppercase tracking-wider font-semibold opacity-80">Nivel 1</span>
+                                <h3 class="text-xl font-bold">Conoce a Zeus</h3>
+                            </div>
+                        </div>
+                        <span id="badge-level-1" class="text-2xl">🔓</span>
+                    </button>
+
+                    <!-- Nivel 2 -->
+                    <button id="btn-level-2" onclick="startLevel(2)" class="speech-target bg-purple-500 hover:bg-purple-600 text-white p-5 rounded-2xl shadow-lg flex items-center justify-between transition transform hover:scale-102 cursor-pointer opacity-75">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl bg-purple-400/50 p-3 rounded-xl">🦮</span>
+                            <div class="text-left">
+                                <span class="text-xs uppercase tracking-wider font-semibold opacity-80">Nivel 2</span>
+                                <h3 class="text-xl font-bold">El perro guía</h3>
+                            </div>
+                        </div>
+                        <span id="badge-level-2" class="text-2xl">🔒</span>
+                    </button>
+
+                    <!-- Nivel 3 -->
+                    <button id="btn-level-3" onclick="startLevel(3)" class="speech-target bg-emerald-500 hover:bg-emerald-600 text-white p-5 rounded-2xl shadow-lg flex items-center justify-between transition transform hover:scale-102 cursor-pointer opacity-75">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl bg-emerald-400/50 p-3 rounded-xl">🧠</span>
+                            <div class="text-left">
+                                <span class="text-xs uppercase tracking-wider font-semibold opacity-80">Nivel 3</span>
+                                <h3 class="text-xl font-bold">Encuentra las parejas</h3>
+                            </div>
+                        </div>
+                        <span id="badge-level-3" class="text-2xl">🔒</span>
+                    </button>
+
+                    <!-- Nivel 4 -->
+                    <button id="btn-level-4" onclick="startLevel(4)" class="speech-target bg-amber-500 hover:bg-amber-600 text-white p-5 rounded-2xl shadow-lg flex items-center justify-between transition transform hover:scale-102 cursor-pointer opacity-75">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl bg-amber-400/50 p-3 rounded-xl">👂</span>
+                            <div class="text-left">
+                                <span class="text-xs uppercase tracking-wider font-semibold opacity-80">Nivel 4</span>
+                                <h3 class="text-xl font-bold">Escucha con atención</h3>
+                            </div>
+                        </div>
+                        <span id="badge-level-4" class="text-2xl">🔒</span>
+                    </button>
+                </div>
+
+                <!-- Nivel 5 (Destacado) -->
+                <div class="mb-6">
+                    <button id="btn-level-5" onclick="startLevel(5)" class="speech-target w-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white p-5 rounded-2xl shadow-xl flex items-center justify-between transition transform hover:scale-102 cursor-pointer opacity-75">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl bg-pink-400/50 p-3 rounded-xl">🎮</span>
+                            <div class="text-left">
+                                <span class="text-xs uppercase tracking-wider font-semibold opacity-80">Nivel 5</span>
+                                <h3 class="text-xl font-bold">Aventura final: Guía el Camino</h3>
+                            </div>
+                        </div>
+                        <span id="badge-level-5" class="text-2xl">🔒</span>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToScreen('screen-welcome')" class="speech-target text-slate-500 hover:text-slate-700 font-bold px-6 py-2 rounded-xl transition cursor-pointer">
+                        ⬅️ Volver a la presentación
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA NIVEL 1: CONOCE A ZEUS ================= -->
+        <section id="screen-level-1" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="goToScreen('screen-map')" class="speech-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer flex items-center gap-1">
+                        ⬅️ Regresar al mapa
+                    </button>
+                    <span id="l1-progress" class="text-sm font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Pregunta 1 de 5</span>
+                </div>
+
+                <div id="l1-container">
+                    <!-- Dinámico por JS -->
+                </div>
+                <div id="l1-feedback" class="mt-4 text-center font-bold text-lg h-8"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA APRENDIZAJE NIVEL 1 ================= -->
+        <section id="screen-learn-1" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto">
+                <span class="text-6xl mb-4 block">💡</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 speech-target">¿SABÍAS QUE...?</h2>
+                <p class="text-xl text-slate-600 mb-8 leading-relaxed speech-target">
+                    "Las personas ciegas pueden aprender, jugar, estudiar y realizar muchas actividades utilizando diferentes apoyos y herramientas."
+                </p>
+                <button onclick="completeLevel(1)" class="speech-target bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 cursor-pointer">
+                    🗺️ VOLVER AL MAPA
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA NIVEL 2: PERRO GUÍA ================= -->
+        <section id="screen-level-2" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="goToScreen('screen-map')" class="speech-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer flex items-center gap-1">
+                        ⬅️ Regresar al mapa
+                    </button>
+                    <span id="l2-progress" class="text-sm font-bold bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Pregunta 1 de 4</span>
+                </div>
+
+                <div id="l2-container">
+                    <!-- Dinámico por JS -->
+                </div>
+                <div id="l2-feedback" class="mt-4 text-center font-bold text-lg h-8"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA APRENDIZAJE NIVEL 2 ================= -->
+        <section id="screen-learn-2" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto">
+                <span class="text-6xl mb-4 block">🦮</span>
+                
+                <div class="my-4 flex justify-center">
+    <img src="perro.png"
+         alt="Perro guía"
+         class="max-w-full w-80 h-auto rounded-2xl shadow-lg">
+</div>
+
+                <h2 class="text-3xl font-bold text-slate-800 mb-4 speech-target">🦮 ¿SABÍAS QUE...?</h2>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed speech-target">
+                    "Los perros guía están entrenados para ayudar a sus personas. Cuando están trabajando no debemos distraerlos, acariciarlos ni darles comida. Si queremos acercarnos, primero debemos pedir permiso."
+                </p>
+                <button onclick="completeLevel(2)" class="speech-target bg-purple-600 hover:bg-purple-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 cursor-pointer">
+                    🗺️ VOLVER AL MAPA
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA NIVEL 3: MEMORAMA ================= -->
+        <section id="screen-level-3" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="goToScreen('screen-map')" class="speech-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer flex items-center gap-1">
+                        ⬅️ Regresar al mapa
+                    </button>
+                    <span class="text-sm font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full speech-target">Encuentra las 4 parejas</span>
+                </div>
+
+                <h2 class="text-2xl font-bold text-slate-800 mb-2 speech-target">🧠 Memorama Inclusivo</h2>
+                <p class="text-slate-600 mb-6 text-sm speech-target">Toca dos tarjetas para relacionar los elementos</p>
+
+                <div id="memory-grid" class="grid grid-cols-4 gap-3 md:gap-4 max-w-lg mx-auto mb-6">
+                    <!-- Generado dinámicamente -->
+                </div>
+                <div id="memory-status" class="font-bold text-emerald-600 text-lg h-8 speech-target"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA NIVEL 4: ESCUCHA CON ATENCIÓN ================= -->
+        <section id="screen-level-4" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-6">
+                    <button onclick="goToScreen('screen-map')" class="speech-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer flex items-center gap-1">
+                        ⬅️ Regresar al mapa
+                    </button>
+                    <span class="text-sm font-bold bg-amber-100 text-amber-700 px-3 py-1 rounded-full speech-target">Nivel 4: Sonidos</span>
+                </div>
+
+                <h2 class="text-2xl font-bold text-slate-800 mb-2 speech-target">👂 Escucha con atención</h2>
+                <p class="text-slate-600 mb-6 speech-target">Reproduce el sonido y descubre de qué se trata</p>
+
+                <!-- BOTÓN REPRODUCIR SONIDO -->
+                <div class="mb-8">
+                    <button onclick="playCurrentAudio()" class="speech-target bg-amber-500 hover:bg-amber-600 text-white font-bold text-xl px-8 py-5 rounded-2xl shadow-xl transition transform hover:scale-105 inline-flex items-center gap-3 cursor-pointer">
+                        <span class="text-3xl">🔊</span>
+                        <span>ESCUCHAR SONIDO</span>
+                    </button>
+                    <div id="audio-hint" class="mt-2 text-xs text-slate-500 italic">Haz clic para escuchar el sonido actual</div>
+                </div>
+
+                <!-- ESPACIOS CLAROS PARA LOS ARCHIVOS DE AUDIO DEL USUARIO -->
+                <!-- 
+                    // AQUÍ COLOCARÉ EL AUDIO DE LA AMBULANCIA
+                    // AQUÍ COLOCARÉ EL AUDIO DE LA LLUVIA
+                -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <button onclick="checkAudioAnswer('ambulancia')" class="speech-target bg-white hover:bg-blue-50 border-3 border-blue-400 text-blue-700 font-bold p-6 rounded-2xl shadow-md transition transform hover:scale-105 flex flex-col items-center gap-2 cursor-pointer">
+                        <span class="text-4xl">🚑</span>
+                        <span class="text-xl">AMBULANCIA</span>
+                    </button>
+                    <button onclick="checkAudioAnswer('lluvia')" class="speech-target bg-white hover:bg-sky-50 border-3 border-sky-400 text-sky-700 font-bold p-6 rounded-2xl shadow-md transition transform hover:scale-105 flex flex-col items-center gap-2 cursor-pointer">
+                        <span class="text-4xl">🌧️</span>
+                        <span class="text-xl">LLUVIA</span>
+                    </button>
+                </div>
+
+                <div id="l4-feedback" class="font-bold text-lg h-8 speech-target"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA NIVEL 5: AVENTURA FINAL (MINIJUEGO) ================= -->
+        <section id="screen-level-5" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-4 md:p-6 max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <button onclick="goToScreen('screen-map')" class="speech-target bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-1.5 rounded-xl text-xs transition cursor-pointer flex items-center gap-1">
+                        ⬅️ Regresar al mapa
+                    </button>
+                    <div class="text-sm font-bold bg-pink-100 text-pink-700 px-3 py-1 rounded-full speech-target" id="l5-counter">
+                        Bastones encontrados: 0/3
+                    </div>
+                </div>
+
+                <div class="text-center mb-2">
+                    <h2 class="text-xl font-bold text-slate-800 speech-target">🎮 Aventura en el Camino a la Escuela</h2>
+                    <p class="text-xs text-slate-600 speech-target">Recoge todos los bastones blancos 🦯, evita las piedras 🪨 y llega a la Escuela 🏫</p>
+                </div>
+
+                <!-- CANVAS DEL MINIJUEGO -->
+                <div class="relative w-full flex justify-center mb-4">
+                    <canvas id="gameCanvas" width="400" height="300" class="bg-emerald-50 rounded-2xl border-4 border-pink-300 shadow-inner w-full max-w-[400px] h-[300px] touch-none"></canvas>
+                </div>
+
+                <!-- CONTROLES TÁCTILES GRANDES PARA CELULAR Y COMPUTADORA -->
+                <div class="grid grid-cols-3 gap-2 max-w-[280px] mx-auto">
+                    <div></div>
+                    <button ontouchstart="setMove('up')" onmousedown="setMove('up')" class="speech-target bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white font-bold p-4 rounded-2xl shadow-md text-2xl flex items-center justify-center cursor-pointer">⬆️</button>
+                    <div></div>
+                    <button ontouchstart="setMove('left')" onmousedown="setMove('left')" class="speech-target bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white font-bold p-4 rounded-2xl shadow-md text-2xl flex items-center justify-center cursor-pointer">⬅️</button>
+                    <button ontouchstart="setMove('down')" onmousedown="setMove('down')" class="speech-target bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white font-bold p-4 rounded-2xl shadow-md text-2xl flex items-center justify-center cursor-pointer">⬇️</button>
+                    <button ontouchstart="setMove('right')" onmousedown="setMove('right')" class="speech-target bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white font-bold p-4 rounded-2xl shadow-md text-2xl flex items-center justify-center cursor-pointer">➡️</button>
+                </div>
+
+                <div id="l5-feedback" class="text-center font-bold text-sm h-6 mt-2 text-rose-600 speech-target"></div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA FINAL ================= -->
+        <section id="screen-final" class="screen hidden w-full">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto">
+                <span class="text-6xl mb-4 block">🎉</span>
+                
+                <!-- ESPACIO PARA IMAGEN DE ZEUS LLEGANDO A LA ESCUELA -->
+                <div class="my-4 flex justify-center">
+    <img src="escuela.png"
+         alt="Zeus llegando a la escuela con su perro guía"
+         class="max-w-full w-full md:w-[500px] h-auto rounded-2xl shadow-lg">
+</div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-3 speech-target">🎉 ¡LO LOGRAMOS!</h2>
+                <h3 class="text-xl font-bold text-purple-700 mb-4 speech-target">¡Mira, Zeus llegó a la escuela!</h3>
+                <p class="text-slate-600 mb-4 leading-relaxed speech-target">
+                    "¡Gracias por ayudarme en esta aventura!"<br>
+                    "Tal vez yo no pueda ver como tú, pero puedo aprender, jugar y cumplir mis sueños."<br>
+                    "Todos somos diferentes y todos tenemos algo especial. 💙"
+                </p>
+                <div class="font-bold text-lg text-pink-600 mb-6 speech-target">
+                    🌟 ¡Gracias por ser mi amigo! <br> 🏆 ¡AVENTURA COMPLETADA!
+                </div>
+                <button onclick="goToScreen('screen-map')" class="speech-target bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 cursor-pointer">
+                    🗺️ VOLVER AL MAPA DE NIVELES
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 text-xs text-slate-500 z-10">
+        GUÍA TU CAMINO &copy; 2026 — Videojuego Educativo Inclusivo
+    </footer>
+
+    <script>
+        // --- STREAMING_CHUNK:Defining global state variables ---
+        let unlockedLevel = 1;
+        let accessibilityActive = false;
+
+        // --- STREAMING_CHUNK:Implementing screen navigation helper ---
+        function goToScreen(screenId) {
+                // Detener el sonido del Nivel 4 al cambiar de pantalla
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+    }
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            // Special initializations per screen
+            if (screenId === 'screen-map') {
+                updateMapBadges();
+            } else if (screenId === 'screen-level-1') {
+                initLevel1();
+            } else if (screenId === 'screen-level-2') {
+                initLevel2();
+            } else if (screenId === 'screen-level-3') {
+                initLevel3();
+            } else if (screenId === 'screen-level-4') {
+                initLevel4();
+            } else if (screenId === 'screen-level-5') {
+                initLevel5();
+            }
+            speakCurrentScreen();
+        }
+
+        // --- STREAMING_CHUNK:Implementing accessibility voice synthesis ---
+        function toggleAccessibility() {
+            accessibilityActive = !accessibilityActive;
+            const btnText = document.getElementById('accessibility-text');
+            const icon = document.getElementById('accessibility-icon');
+            if (accessibilityActive) {
+                btnText.innerText = "ACCESIBILIDAD (ON)";
+                icon.style.filter = "drop-shadow(0 0 4px gold)";
+                speakText("Lectura por voz activada.");
+            } else {
+                window.speechSynthesis.cancel();
+                btnText.innerText = "ACCESIBILIDAD (OFF)";
+                icon.style.filter = "none";
+            }
+        }
+        function toggleFontSize() {
+    const fontButton = document.getElementById('font-size-btn');
+
+    const isActive = document.documentElement.classList.toggle('large-text');
+
+    fontButton.innerText = isActive ? 'A-' : 'A+';
+    fontButton.setAttribute('aria-pressed', isActive);
+}
+
+
+        function speakText(text) {
+            if (!accessibilityActive) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-ES';
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakCurrentScreen() {
+            if (!accessibilityActive) return;
+            setTimeout(() => {
+                const activeScreen = document.querySelector('.screen:not(.hidden)');
+                if (!activeScreen) return;
+                const targets = activeScreen.querySelectorAll('.speech-target');
+                let combinedText = "";
+                targets.forEach(t => { combinedText += t.innerText + ". "; });
+                if (combinedText) speakText(combinedText);
+            }, 300);
+        }
+
+        // Event listener for touch/click accessibility readout
+        document.addEventListener('click', (e) => {
+            if (!accessibilityActive) return;
+            const target = e.target.closest('.speech-target, button, h1, h2, h3, p');
+            if (target && target.innerText) {
+                speakText(target.innerText);
+            }
+        });
+
+        // --- STREAMING_CHUNK:Updating map unlock states ---
+        function updateMapBadges() {
+            for (let i = 2; i <= 5; i++) {
+                const btn = document.getElementById(`btn-level-${i}`);
+                const badge = document.getElementById(`badge-level-${i}`);
+                if (i <= unlockedLevel) {
+                    btn.classList.remove('opacity-75');
+                    badge.innerText = "🔓";
+                } else {
+                    btn.classList.add('opacity-75');
+                    badge.innerText = "🔒";
+                }
+            }
+        }
+
+        function startLevel(levelNum) {
+            if (levelNum > unlockedLevel) {
+                speakText("Este nivel está bloqueado. Completa el nivel anterior primero.");
+                alert("¡Completa el nivel anterior para desbloquear este nivel!");
+                return;
+            }
+            if (levelNum === 1) goToScreen('screen-level-1');
+            if (levelNum === 2) goToScreen('screen-level-2');
+            if (levelNum === 3) goToScreen('screen-level-3');
+            if (levelNum === 4) goToScreen('screen-level-4');
+            if (levelNum === 5) goToScreen('screen-level-5');
+        }
+
+        function completeLevel(levelNum) {
+            if (levelNum >= unlockedLevel && unlockedLevel < 5) {
+                unlockedLevel = levelNum + 1;
+            }
+            goToScreen('screen-map');
+        }
+
+        // --- STREAMING_CHUNK:Level 1 Logic (Conoce a Zeus) ---
+        const l1Questions = [
+            { q: "¿Cómo se llama el personaje principal?", options: ["Zeus", "Mateo", "Lucas"], correct: 0 },
+            { q: "¿Qué discapacidad tiene Zeus?", options: ["Discapacidad auditiva", "Discapacidad visual", "Discapacidad motriz"], correct: 1 },
+            { q: "¿Quién acompaña a Zeus en sus aventuras?", options: ["Un gato", "Su perro guía", "Un pájaro"], correct: 1 },
+            { q: "¿Qué herramienta puede utilizar Zeus para desplazarse?", options: ["Un bastón blanco", "Una patineta", "Un paraguas"], correct: 0 },
+            { q: "¿Qué puede hacer Zeus aunque no pueda ver?", options: ["Dormir todo el día", "Aprender, jugar y vivir aventuras", "Ver televisión"], correct: 1 }
+        ];
+        let l1Current = 0;
+
+        function initLevel1() {
+            l1Current = 0;
+            renderL1Question();
+        }
+
+        function renderL1Question() {
+            const container = document.getElementById('l1-container');
+            const progress = document.getElementById('l1-progress');
+            document.getElementById('l1-feedback').innerText = "";
+
+            if (l1Current >= l1Questions.length) {
+                goToScreen('screen-learn-1');
+                return;
+            }
+
+            progress.innerText = `Pregunta ${l1Current + 1} de 5`;
+            const item = l1Questions[l1Current];
+
+            let html = `<h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-6 speech-target">${item.q}</h3><div class="grid grid-cols-1 gap-3">`;
+            item.options.forEach((opt, idx) => {
+                html += `<button onclick="checkL1Answer(${idx})" class="speech-target bg-white hover:bg-blue-50 border-2 border-blue-300 text-slate-700 font-bold p-4 rounded-2xl shadow transition transform hover:scale-101 text-lg cursor-pointer">${opt}</button>`;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+            speakCurrentScreen();
+        }
+
+        function checkL1Answer(selectedIdx) {
+            const item = l1Questions[l1Current];
+            const feedback = document.getElementById('l1-feedback');
+            if (selectedIdx === item.correct) {
+                feedback.innerHTML = "<span class='text-emerald-600'>⭐ ¡Correcto!</span>";
+                speakText("¡Correcto!");
+                l1Current++;
+                setTimeout(renderL1Question, 1200);
+            } else {
+                feedback.innerHTML = "<span class='text-rose-600'>❌ Inténtalo de nuevo</span>";
+                speakText("Inténtalo de nuevo");
+            }
+        }
+
+        // --- STREAMING_CHUNK:Level 2 Logic (El Perro Guía) ---
+        const l2Questions = [
+            { q: "Un perro guía ayuda a una persona ciega a desplazarse.", answer: true },
+            { q: "Podemos acariciar a un perro guía mientras está trabajando sin pedir permiso.", answer: false },
+            { q: "Un perro guía está entrenado para ayudar a su persona.", answer: true },
+            { q: "Debemos distraer a un perro guía mientras está trabajando.", answer: false }
+        ];
+        let l2Current = 0;
+
+        function initLevel2() {
+            l2Current = 0;
+            renderL2Question();
+        }
+
+        function renderL2Question() {
+            const container = document.getElementById('l2-container');
+            const progress = document.getElementById('l2-progress');
+            document.getElementById('l2-feedback').innerText = "";
+
+            if (l2Current >= l2Questions.length) {
+                goToScreen('screen-learn-2');
+                return;
+            }
+
+            progress.innerText = `Pregunta ${l2Current + 1} de 4`;
+            const item = l2Questions[l2Current];
+
+            container.innerHTML = `
+                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-8 speech-target text-center">"${item.q}"</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkL2Answer(true)" class="speech-target bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xl p-6 rounded-2xl shadow-lg transition transform hover:scale-105 cursor-pointer">VERDADERO ✅</button>
+                    <button onclick="checkL2Answer(false)" class="speech-target bg-rose-500 hover:bg-rose-600 text-white font-bold text-xl p-6 rounded-2xl shadow-lg transition transform hover:scale-105 cursor-pointer">FALSO ❌</button>
+                </div>
+            `;
+            speakCurrentScreen();
+        }
+
+        function checkL2Answer(userAnswer) {
+            const item = l2Questions[l2Current];
+            const feedback = document.getElementById('l2-feedback');
+            if (userAnswer === item.answer) {
+                feedback.innerHTML = "<span class='text-emerald-600'>⭐ ¡Correcto!</span>";
+                speakText("¡Correcto!");
+                l2Current++;
+                setTimeout(renderL2Question, 1200);
+            } else {
+                feedback.innerHTML = "<span class='text-rose-600'>❌ Inténtalo de nuevo</span>";
+                speakText("Inténtalo de nuevo");
+            }
+        }
+
+        // --- STREAMING_CHUNK:Level 3 Logic (Memorama) ---
+        const memoryItems = [
+            { id: 1, name: "Perro guía", icon: "🦮" },
+            { id: 2, name: "Ojos", icon: "👀" },
+            { id: 3, name: "Bastón blanco", icon: "🦯" },
+            { id: 4, name: "Lentes oscuros", icon: "🕶️" }
+        ];
+        let memoryCards = [];
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+        let matchesFound = 0;
+
+        function initLevel3() {
+            matchesFound = 0;
+            document.getElementById('memory-status').innerText = "";
+            let deck = [...memoryItems, ...memoryItems];
+            deck.sort(() => Math.random() - 0.5);
+            memoryCards = deck.map((item, index) => ({
+                index,
+                id: item.id,
+                icon: item.icon,
+                name: item.name,
+                isFlipped: false,
+                isMatched: false
+            }));
+            renderMemoryGrid();
+        }
+
+        function renderMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            let html = "";
+            memoryCards.forEach(card => {
+                let content = "❓";
+                let bgClass = "bg-emerald-500 hover:bg-emerald-600 text-white";
+                if (card.isFlipped || card.isMatched) {
+                    content = card.icon;
+                    bgClass = "bg-white border-2 border-emerald-400 text-slate-800";
+                }
+                html += `<button onclick="flipCard(${card.index})" class="speech-target h-20 md:h-24 rounded-2xl text-3xl md:text-4xl shadow-md transition transform hover:scale-105 flex items-center justify-center cursor-pointer ${bgClass}">${content}</button>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        function flipCard(index) {
+            if (lockBoard) return;
+            let card = memoryCards[index];
+            if (card.isFlipped || card.isMatched) return;
+
+            card.isFlipped = true;
+            renderMemoryGrid();
+            speakText(card.name);
+
+            if (!firstCard) {
+                firstCard = card;
+            } else {
+                secondCard = card;
+                checkForMatch();
+            }
+        }
+
+        function checkForMatch() {
+            if (firstCard.id === secondCard.id) {
+                firstCard.isMatched = true;
+                secondCard.isMatched = true;
+                matchesFound++;
+                document.getElementById('memory-status').innerText = "⭐ ¡Pareja encontrada!";
+                speakText("¡Pareja encontrada!");
+                resetTurn();
+
+                if (matchesFound === 4) {
+                    document.getElementById('memory-status').innerText = "🎉 ¡Memorama completado!";
+                    speakText("¡Memorama completado!");
+                    setTimeout(() => completeLevel(3), 2000);
+                }
+            } else {
+                lockBoard = true;
+                setTimeout(() => {
+                    firstCard.isFlipped = false;
+                    secondCard.isFlipped = false;
+                    resetTurn();
+                }, 1000);
+            }
+        }
+
+        function resetTurn() {
+            firstCard = null;
+            secondCard = null;
+            lockBoard = false;
+            renderMemoryGrid();
+        }
+
+        // --- STREAMING_CHUNK:Level 4 Logic (Escucha con Atención) ---
+       
+let currentAudioTarget = 'lluvia';
+let currentAudio = null;
+        function initLevel4() {
+            currentAudioTarget = Math.random() > 0.5 ? 'ambulancia' : 'lluvia';
+            document.getElementById('l4-feedback').innerText = "";
+            document.getElementById('audio-hint').innerText = "Haz clic para escuchar el sonido actual";
+        }
+
+    function playCurrentAudio() {
+
+    // Detener cualquier sonido anterior
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    currentAudio = new Audio(
+        currentAudioTarget === 'ambulancia'
+            ? 'ambulancia mp3.mp3'
+            : 'lluvia.mp3.mp3'
+    );
+
+    currentAudio.volume = 0.8;
+
+    currentAudio.play().catch(error => {
+        console.log("No se pudo reproducir el audio:", error);
+    });
+}
+        function checkAudioAnswer(answer) {
+            const feedback = document.getElementById('l4-feedback');
+            if (answer === currentAudioTarget) {
+                feedback.innerHTML = "<span class='text-emerald-600'>⭐ ¡Correcto! Es " + answer + "</span>";
+                speakText("¡Correcto!");
+                setTimeout(() => completeLevel(4), 2000);
+            } else {
+                feedback.innerHTML = "<span class='text-rose-600'>❌ Inténtalo de nuevo</span>";
+                speakText("Inténtalo de nuevo");
+            }
+        }
+
+        // --- STREAMING_CHUNK:Level 5 Minigame Logic with School Goal (Aventura Infantil Camino a la Escuela) ---
+        let canvas, ctx;
+        let player = { x: 40, y: 130, size: 24, speed: 4 };
+        let canes = [];
+        let stones = [];
+        let school = { x: 330, y: 105, width: 55, height: 50 };
+        let collectedCanes = 0;
+        let gameActive = false;
+
+        function initLevel5() {
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            collectedCanes = 0;
+            document.getElementById('l5-counter').innerText = "Bastones encontrados: 0/3";
+            document.getElementById('l5-feedback').innerText = "";
+
+            player.x = 40;
+            player.y = 130;
+
+            // Spawn 3 white canes (bastones blancos 🦯)
+            canes = [
+                { x: 130, y: 80, collected: false },
+                { x: 210, y: 200, collected: false },
+                { x: 270, y: 120, collected: false }
+            ];
+
+            // Spawn 3 stones (piedras 🪨 obstáculos)
+            stones = [
+                { x: 100, y: 180, size: 20 },
+                { x: 190, y: 70, size: 20 },
+                { x: 240, y: 220, size: 20 }
+            ];
+
+            gameActive = true;
+            requestAnimationFrame(updateGame);
+        }
+
+        function setMove(direction) {
+            if (!gameActive) return;
+            const step = 20;
+            if (direction === 'up') player.y -= step;
+            if (direction === 'down') player.y += step;
+            if (direction === 'left') player.x -= step;
+            if (direction === 'right') player.x += step;
+
+            // Boundary checks
+            if (player.x < 10) player.x = 10;
+            if (player.x > canvas.width - 30) player.x = canvas.width - 30;
+            if (player.y < 20) player.y = 20;
+            if (player.y > canvas.height - 30) player.y = canvas.height - 30;
+
+            checkCollisions();
+        }
+
+        // Keyboard support for computer
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('screen-level-5').classList.contains('hidden')) return;
+            if (e.key === 'ArrowUp') { setMove('up'); e.preventDefault(); }
+            if (e.key === 'ArrowDown') { setMove('down'); e.preventDefault(); }
+            if (e.key === 'ArrowLeft') { setMove('left'); e.preventDefault(); }
+            if (e.key === 'ArrowRight') { setMove('right'); e.preventDefault(); }
+        });
+
+        function checkCollisions() {
+            // Check canes
+            canes.forEach(cane => {
+                if (!cane.collected) {
+                    let dist = Math.hypot(player.x - cane.x, player.y - cane.y);
+                    if (dist < 25) {
+                        cane.collected = true;
+                        collectedCanes++;
+                        document.getElementById('l5-counter').innerText = `Bastones encontrados: ${collectedCanes}/3`;
+                        speakText("Bastón encontrado");
+                    }
+                }
+            });
+
+            // Check stones
+            stones.forEach(stone => {
+                let dist = Math.hypot(player.x - stone.x, player.y - stone.y);
+                if (dist < 22) {
+                    gameActive = false;
+                    document.getElementById('l5-feedback').innerHTML = "🪨 ¡Cuidado! Encontraste una piedra. Reiniciando...";
+                    speakText("¡Cuidado! Encontraste una piedra.");
+                    setTimeout(() => {
+                        initLevel5();
+                    }, 1500);
+                }
+            });
+
+            // Check School Goal (requires all 3 canes collected)
+            let inSchoolX = player.x >= school.x - 15 && player.x <= school.x + school.width;
+            let inSchoolY = player.y >= school.y - 15 && player.y <= school.y + school.height;
+            if (inSchoolX && inSchoolY) {
+                if (collectedCanes >= 3) {
+                    gameActive = false;
+                    document.getElementById('l5-feedback').innerHTML = "<span class='text-emerald-600'>🏫 ¡Llegaste a la Escuela!</span>";
+                    speakText("¡Llegaste a la escuela!");
+                    setTimeout(() => {
+                        goToScreen('screen-final');
+                    }, 1500);
+                } else {
+                    document.getElementById('l5-feedback').innerHTML = "⚠️ ¡Te faltan bastones blancos (🦯)! Recógelos todos.";
+                    speakText("Te faltan bastones blancos. Recógelos todos antes de entrar.");
+                }
+            }
+        }
+
+        function updateGame() {
+            if (!gameActive) return;
+
+            // Draw landscape path background
+            ctx.fillStyle = "#d1fae5"; // green soft meadow
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw path winding through
+            ctx.fillStyle = "#fef3c7"; // sandy path
+            ctx.beginPath();
+            ctx.moveTo(0, 150);
+            ctx.bezierCurveTo(130, 50, 270, 250, 400, 150);
+            ctx.lineTo(400, 220);
+            ctx.bezierCurveTo(270, 320, 130, 120, 0, 220);
+            ctx.fill();
+
+            // Draw trees decoration
+            ctx.font = "24px sans-serif";
+            ctx.fillText("🌲", 20, 40);
+            ctx.fillText("🌳", 200, 45);
+            ctx.fillText("🌼", 140, 40);
+            ctx.fillText("🌿", 180, 270);
+
+            // DRAW SCHOOL META (🏫) AT THE END OF THE PATH
+            // School building base
+            ctx.fillStyle = "#f43f5e"; // rose/red brick school building
+            ctx.fillRect(school.x, school.y + 15, school.width, school.height - 15);
+            // School roof
+            ctx.fillStyle = "#3b82f6"; // blue roof
+            ctx.beginPath();
+            ctx.moveTo(school.x - 5, school.y + 15);
+            ctx.lineTo(school.x + school.width / 2, school.y - 10);
+            ctx.lineTo(school.x + school.width + 5, school.y + 15);
+            ctx.closePath();
+            ctx.fill();
+            // School door & windows
+            ctx.fillStyle = "#fbbf24"; // yellow door
+            ctx.fillRect(school.x + 20, school.y + 30, 15, 20);
+            ctx.fillStyle = "#ffffff"; // windows
+            ctx.fillRect(school.x + 6, school.y + 20, 10, 10);
+            ctx.fillRect(school.x + 39, school.y + 20, 10, 10);
+            // School label sign above
+            ctx.font = "16px sans-serif";
+            ctx.fillText("🏫", school.x + 15, school.y - 15);
+
+            // Draw canes (🦯)
+            canes.forEach(cane => {
+                if (!cane.collected) {
+                    ctx.font = "22px sans-serif";
+                    ctx.fillText("🦯", cane.x, cane.y);
+                }
+            });
+
+            // Draw stones (🪨)
+            stones.forEach(stone => {
+                ctx.font = "20px sans-serif";
+                ctx.fillText("🪨", stone.x, stone.y);
+            });
+
+            // Draw Zeus player custom avatar with black hair and dark sunglasses representing visual impairment
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            
+            // Body / Shirt (Blue)
+            ctx.fillStyle = "#3b82f6";
+            ctx.fillRect(-6, 2, 12, 14);
+            
+            // Head (Skin tone)
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.arc(0, -5, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Black Hair (Pelo negro)
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath();
+            ctx.arc(0, -8, 8, Math.PI, Math.PI * 2);
+            ctx.fill();
+
+            // Dark Sunglasses (Lentes oscuros)
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(-6, -7, 12, 4);
+
+            // White cane held or nearby indicator
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(6, -2, 2, 16);
+
+            ctx.restore();
+
+            requestAnimationFrame(updateGame);
+        }
+    </script>
+</body>
+</html>
