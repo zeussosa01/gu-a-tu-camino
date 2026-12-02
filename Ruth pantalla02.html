@@ -89,9 +89,9 @@
 
         /* Luciérnagas mágicas animadas */
         .fireflies-layer {
-            position: absolute;
+    position: fixed;
             inset: 0;
-            z-index: 4;
+            z-index: 11;
             pointer-events: none;
             overflow: hidden;
         }
@@ -1187,68 +1187,48 @@
         }
 
         // Recorre únicamente los elementos VISIBLES de la pantalla activa
-        function readCurrentScreenContent() {
-            const activeScreen = document.querySelector('.screen:not(.hidden)');
-            if (!activeScreen) return;
+        
+function readCurrentScreenContent() {
+    const activeScreen = document.querySelector('.screen:not(.hidden)');
+    if (!activeScreen) return;
 
-            const parts = [];
-            const walker = document.createTreeWalker(
-                activeScreen,
-                NodeFilter.SHOW_ELEMENT,
-                {
-                    acceptNode(node) {
-                        // Ignorar elementos ocultos o aria-hidden
-                        if (node.classList && node.classList.contains('hidden')) {
-                            return NodeFilter.FILTER_REJECT;
-                        }
-                        if (node.getAttribute && node.getAttribute('aria-hidden') === 'true') {
-                            return NodeFilter.FILTER_REJECT;
-                        }
-                        const style = window.getComputedStyle(node);
-                        if (style.display === 'none' || style.visibility === 'hidden') {
-                            return NodeFilter.FILTER_REJECT;
-                        }
-                        return NodeFilter.FILTER_ACCEPT;
-                    }
-                }
-            );
+    const parts = [];
+    const elements = activeScreen.querySelectorAll(
+        'h1, h2, h3, h4, p, li, button, a, img[alt], [data-speech], [role="button"]'
+    );
 
-            let node;
-            while ((node = walker.nextNode())) {
-                const tag = node.tagName;
+    const seen = new Set();
 
-                // Describir imágenes visibles con su texto alternativo
-                if (tag === 'IMG' && node.alt) {
-                    parts.push('Imagen: ' + node.alt);
-                    continue;
-                }
+    elements.forEach(node => {
+        if (node.closest('.hidden') || node.closest('[aria-hidden="true"]')) return;
 
-                // Describir botones y enlaces visibles con su acción
-                if (tag === 'BUTTON' || tag === 'A') {
-                    const speechAttr = node.getAttribute('data-speech') || node.getAttribute('aria-label');
-                    if (speechAttr) {
-                        parts.push(speechAttr);
-                    } else {
-                        const label = node.innerText.trim();
-                        if (label) parts.push('Botón: ' + label);
-                    }
-                    continue;
-                }
+        const style = window.getComputedStyle(node);
+        if (style.display === 'none' || style.visibility === 'hidden') return;
 
-                // Leer encabezados y párrafos visibles
-                if (['H1', 'H2', 'H3', 'H4', 'P'].includes(tag)) {
-                    const txt = node.innerText.trim();
-                    if (txt && !parts.includes(txt)) {
-                        parts.push(txt);
-                    }
-                }
-            }
+        let text = '';
 
-            const fullNarration = parts.join('. ');
-            if (fullNarration) {
-                speakText(fullNarration, true);
-            }
+        if (node.tagName === 'IMG') {
+            text = 'Imagen: ' + node.alt;
+        } else if (node.matches('BUTTON, A, [role="button"]')) {
+            text = node.getAttribute('data-speech') ||
+                   node.getAttribute('aria-label') ||
+                   node.innerText;
+        } else {
+            text = node.getAttribute('data-speech') || node.innerText;
         }
+
+        text = String(text || '').replace(/\s+/g, ' ').trim();
+
+        if (text && !seen.has(text)) {
+            seen.add(text);
+            parts.push(text);
+        }
+    });
+
+    if (parts.length) {
+        speakText(parts.join('. '), true);
+    }
+}
 
         // Lectura interactiva al pasar el cursor o enfocar elementos visibles
         document.addEventListener('mouseover', (e) => {
@@ -1880,7 +1860,7 @@
                 if (card.flipped || card.matched) return;
 
                 card.flipped = true;
-                speakText(card.label);
+                speakText(`Tarjeta: ${card.label}`);
                 selected.push(card);
                 drawDeck();
 
@@ -2193,7 +2173,7 @@
         function renderLevel5_CruzarJuntos(container) {
             const steps = [
                 {
-                    scene: '🚦 Estás en la esquina de una avenida con mucho tráfico y notas que una persona con bastón blanco espera para cruzar.',
+                    scene: '🚦 Estás en la esquina de una calle con mucho tráfico y notas que una persona con bastón blanco espera para cruzar.',
                     prompt: '¿Cuál es el primer paso correcto para ofrecer tu ayuda?',
                     options: [
                         {
@@ -2230,7 +2210,7 @@
                     ]
                 },
                 {
-                    scene: '🏙️ Ya cruzaron la avenida y están por subir a la banqueta del otro lado.',
+                    scene: '🏙️ Ya cruzaron la calle y están por subir a la banqueta del otro lado.',
                     prompt: '¿Qué detalle hace que tu ayuda sea aún mejor?',
                     options: [
                         {
