@@ -6,8 +6,8 @@
     <title>Guía Tu Camino - Videojuego Educativo</title>
     <!-- Tailwind CSS for modern responsive styling -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- Google Fonts: Fredoka for a friendly, childish, modern look -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Fredoka & Lilita One for an adventure game look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
@@ -16,10 +16,10 @@
         }
         /* Custom magical forest path background styling */
         .magical-bg {
-    background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #dcfce7 100%);
-    position: relative;
-    overflow-x: hidden;
-}
+            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #dcfce7 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
         
         /* Floating nature decoration animations */
         @keyframes floatCloud {
@@ -42,186 +42,366 @@
             border: 3px solid rgba(167, 139, 250, 0.3);
             box-shadow: 0 10px 30px -5px rgba(109, 40, 217, 0.15);
         }
-            .screen.hidden {
+        .screen.hidden {
             display: none !important;
         }
         /* AUMENTO DE LETRA EN TODO EL VIDEOJUEGO */
-html.large-text {
-    font-size: 120%;
-}
+        html.large-text {
+            font-size: 118%;
+        }
 
-/* ===== NUEVA PANTALLA DE BIENVENIDA ===== */
+        /* =================================================================
+           NUEVA PORTADA PRINCIPAL (#screen-cover) - BOSQUE CLÁSICO LUMINOSO
+           ================================================================= */
+        .cover-scene {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5.5rem 1rem 1.25rem;
+            /* Cielo azul claro y resplandor solar entre los árboles */
+            background: linear-gradient(180deg, #1d8fe1 0%, #56ccf2 32%, #bae6fd 58%, #1e4620 100%);
+        }
 
-.welcome-forest {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    box-sizing: border-box;
-    overflow: hidden;
-    padding: 90px 16px 35px;
-    background-image: url('portada.completa.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+        /* Haces de luz solar diagonales filtrándose entre los pinos */
+        .sun-rays {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(112deg, transparent 34%, rgba(254, 249, 195, 0.28) 45%, rgba(255, 255, 255, 0.14) 52%, transparent 64%),
+                linear-gradient(104deg, transparent 44%, rgba(254, 240, 138, 0.22) 51%, transparent 60%);
+            pointer-events: none;
+            z-index: 3;
+            animation: sunbeamShimmer 8s ease-in-out infinite alternate;
+        }
+        @keyframes sunbeamShimmer {
+            0%   { opacity: 0.72; transform: translateX(-8px); }
+            100% { opacity: 1; transform: translateX(8px); }
+        }
 
+        /* Capas de paisaje estilizado (pinos altos, claro luminoso, sendero rocoso y helechos) */
+        .cover-landscape-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
 
+        .tree-sway-left {
+            transform-origin: 12% 100%;
+            animation: forestBreezeLeft 7.5s ease-in-out infinite;
+        }
+        .tree-sway-right {
+            transform-origin: 88% 100%;
+            animation: forestBreezeRight 8.2s ease-in-out infinite;
+        }
+        @keyframes forestBreezeLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(0.9deg); }
+        }
+        @keyframes forestBreezeRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-0.9deg); }
+        }
 
+        /* Luciérnagas mágicas animadas */
+        .fireflies-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .firefly {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, rgba(250, 204, 21, 0) 100%);
+            box-shadow: 0 0 12px 4px rgba(253, 224, 71, 0.85);
+            animation: fireflyFloat var(--dur, 7s) ease-in-out infinite, fireflyGlow var(--glow, 2.5s) ease-in-out infinite alternate;
+        }
+        @keyframes fireflyFloat {
+            0%   { transform: translate(0, 0) scale(0.9); }
+            25%  { transform: translate(22px, -28px) scale(1.15); }
+            50%  { transform: translate(-15px, -52px) scale(1); }
+            75%  { transform: translate(28px, -24px) scale(1.2); }
+            100% { transform: translate(0, 0) scale(0.9); }
+        }
+        @keyframes fireflyGlow {
+            0%   { opacity: 0.35; }
+            100% { opacity: 1; }
+        }
 
-.welcome-content {
-    position: relative;
-    z-index: 2;
-    max-width: 850px;
-    margin: auto;
-}
+        /* Título estilo videojuego de aventura */
+        .adventure-title {
+            font-family: 'Lilita One', 'Fredoka', sans-serif;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            text-shadow:
+                0 4px 0 #1e3a8a,
+                0 7px 0 #0f172a,
+                0 12px 24px rgba(15, 23, 42, 0.55);
+            -webkit-text-stroke: 2px #1e3a8a;
+        }
 
-.welcome-title {
-    display: inline-block;
-    padding: 12px 28px;
-    color: #173c50;
-    background: linear-gradient(#ffe5a8, #d99b48);
-    border: 5px solid #9b5b25;
-    border-radius: 22px;
-    box-shadow: 0 7px 0 #75431e;
-    font-size: clamp(2rem, 5vw, 3.6rem);
-    font-weight: 900;
-    text-shadow: 2px 3px white;
-}
+        /* Marco 3D integrado para el logotipo original (logozeuss.jpg) */
+        .logo-medallion {
+            position: relative;
+            background: radial-gradient(circle, #ffffff 60%, #e0f2fe 100%);
+            border-radius: 9999px;
+            padding: 8px;
+            border: 5px solid #ffffff;
+            box-shadow:
+                0 14px 30px rgba(15, 23, 42, 0.35),
+                0 0 0 6px rgba(56, 189, 248, 0.45),
+                0 0 35px rgba(254, 240, 138, 0.65);
+            animation: logoGentleFloat 4.5s ease-in-out infinite;
+        }
+        @keyframes logoGentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .logo-medallion img {
+            border-radius: 9999px;
+            display: block;
+            object-fit: cover;
+        }
 
-.welcome-message {
-    max-width: 760px;
-    margin: 18px auto;
-    padding: 16px 24px;
-    border: 4px solid #f0c879;
-    border-radius: 45px;
-    background: #fff4d9;
-    color: #173746;
-    font-size: clamp(1.05rem, 2.5vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.4;
-    box-shadow: 0 6px 12px #174b3540;
-}
+        /* Botón principal azul 3D con brillo sutil */
+        .btn-mission-primary {
+            background: linear-gradient(180deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+            border: 4px solid #ffffff;
+            box-shadow:
+                0 7px 0 #1e3a8a,
+                0 14px 25px rgba(30, 58, 138, 0.45);
+            text-shadow: 0 2px 4px rgba(15, 23, 42, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            animation: subtlePulse 3s ease-in-out infinite;
+        }
+        .btn-mission-primary:hover,
+        .btn-mission-primary:focus-visible {
+            transform: translateY(-3px) scale(1.03);
+            filter: brightness(1.07);
+            box-shadow:
+                0 10px 0 #1e3a8a,
+                0 18px 30px rgba(30, 58, 138, 0.55);
+            outline: none;
+        }
+        .btn-mission-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #1e3a8a;
+        }
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 7px 0 #1e3a8a, 0 14px 25px rgba(30, 58, 138, 0.45); }
+            50% { box-shadow: 0 7px 0 #1e3a8a, 0 14px 32px rgba(56, 189, 248, 0.75); }
+        }
 
-.welcome-characters {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 12px;
-    min-height: 330px;
-    margin: 12px auto;
-}
+        /* Botones secundarios */
+        .btn-secondary-pill {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #38bdf8;
+            box-shadow: 0 5px 0 #0284c7, 0 10px 18px rgba(15, 23, 42, 0.22);
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .btn-secondary-pill:hover,
+        .btn-secondary-pill:focus-visible {
+            transform: translateY(-2px) scale(1.03);
+            background: #ffffff;
+            outline: 3px solid #fde047;
+        }
+        .btn-secondary-pill:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0284c7;
+        }
 
+        /* Frase inferior legible sobre el sendero */
+        .cover-tagline {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
 
-.welcome-characters img {
-    max-height: 430px;
-    width: auto;
-    max-width: 90%;
-    object-fit: contain;
-    background: transparent;
-    filter: drop-shadow(0 8px 5px #173c3c66);
-}
+        /* Foco accesible claro al navegar con teclado */
+        button:focus-visible, [tabindex]:focus-visible {
+            outline: 4px solid #facc15 !important;
+            outline-offset: 3px;
+        }
 
+        /* ===== PANTALLA 2: PRESENTACIÓN DE ZEUS (#screen-welcome) ===== */
+        .welcome-forest {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow: hidden;
+            padding: 90px 16px 35px;
+            background-image: url('portada.completa.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
 
-.welcome-question {
-    margin: 18px auto;
-    padding: 16px;
-    max-width: 850px;
-    border: 5px solid #9b5b25;
-    border-radius: 22px;
-    background: linear-gradient(#ffe9ae, #e8b75e);
-    color: #542477;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 1000;
-    line-height: 1.15;
-    text-align: center;
-    text-shadow: 2px 2px white;
-    box-shadow: 0 7px 0 #75431e;
-}
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: auto;
+        }
 
-.welcome-start {
-    display: block;
-    width: min(100%, 680px);
-    margin: 22px auto 0;
-    padding: 20px 18px;
-    border: 5px solid #d5f4a0;
-    border-radius: 60px;
-    background: linear-gradient(180deg, #54d900, #168b19);
-    color: white;
-    font-size: clamp(1.3rem, 3.5vw, 2rem);
-    font-weight: 1000;
-    text-shadow: 2px 3px #155b16;
-    box-shadow: 0 8px 0 #145b24, 0 12px 20px #143d2b66;
-    cursor: pointer;
-    transition: transform .2s;
-}
+        .welcome-title {
+            display: inline-block;
+            padding: 12px 28px;
+            color: #173c50;
+            background: linear-gradient(#ffe5a8, #d99b48);
+            border: 5px solid #9b5b25;
+            border-radius: 22px;
+            box-shadow: 0 7px 0 #75431e;
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            text-shadow: 2px 3px white;
+        }
 
-.welcome-start:hover {
-    transform: scale(1.03);
-}
+        .welcome-message {
+            max-width: 760px;
+            margin: 18px auto;
+            padding: 16px 24px;
+            border: 4px solid #f0c879;
+            border-radius: 45px;
+            background: #fff4d9;
+            color: #173746;
+            font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+            font-weight: 700;
+            line-height: 1.4;
+            box-shadow: 0 6px 12px #174b3540;
+        }
 
-@media (max-width: 600px) {
-    .welcome-forest {
-        width: 100%;
-        min-height: 100svh;
-        padding: 85px 14px 25px;
-        border-radius: 0;
-        box-sizing: border-box;
-    }
+        .welcome-characters {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 12px;
+            min-height: 330px;
+            margin: 12px auto;
+        }
 
-    .welcome-content {
-        width: 100%;
-        max-width: 100%;
-    }
+        .welcome-characters img {
+            max-height: 430px;
+            width: auto;
+            max-width: 90%;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 8px 5px #173c3c66);
+        }
 
-    .welcome-title {
-        max-width: 100%;
-        padding: 10px 18px;
-        font-size: 2rem;
-    }
+        .welcome-question {
+            margin: 18px auto;
+            padding: 16px;
+            max-width: 850px;
+            border: 5px solid #9b5b25;
+            border-radius: 22px;
+            background: linear-gradient(#ffe9ae, #e8b75e);
+            color: #542477;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 1000;
+            line-height: 1.15;
+            text-align: center;
+            text-shadow: 2px 2px white;
+            box-shadow: 0 7px 0 #75431e;
+        }
 
-    .welcome-characters {
-        min-height: 230px;
-        margin: 12px auto;
-    }
+        .welcome-start {
+            display: block;
+            width: min(100%, 680px);
+            margin: 22px auto 0;
+            padding: 20px 18px;
+            border: 5px solid #d5f4a0;
+            border-radius: 60px;
+            background: linear-gradient(180deg, #54d900, #168b19);
+            color: white;
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            font-weight: 1000;
+            text-shadow: 2px 3px #155b16;
+            box-shadow: 0 8px 0 #145b24, 0 12px 20px #143d2b66;
+            cursor: pointer;
+            transition: transform .2s;
+        }
 
-    .welcome-characters img {
-    max-height: 300px;
-    max-width: 90%;
-}
+        .welcome-start:hover {
+            transform: scale(1.03);
+        }
 
-    .welcome-message {
-        padding: 12px 15px;
-        font-size: 1rem;
-        border-radius: 24px;
-    }
+        @media (max-width: 600px) {
+            .cover-scene {
+                padding-top: 5.8rem;
+            }
+            .welcome-forest {
+                width: 100%;
+                min-height: 100svh;
+                padding: 85px 14px 25px;
+                border-radius: 0;
+                box-sizing: border-box;
+            }
+            .welcome-content {
+                width: 100%;
+                max-width: 100%;
+            }
+            .welcome-title {
+                max-width: 100%;
+                padding: 10px 18px;
+                font-size: 2rem;
+            }
+            .welcome-characters {
+                min-height: 230px;
+                margin: 12px auto;
+            }
+            .welcome-characters img {
+                max-height: 300px;
+                max-width: 90%;
+            }
+            .welcome-message {
+                padding: 12px 15px;
+                font-size: 1rem;
+                border-radius: 24px;
+            }
+            .welcome-question {
+                padding: 12px;
+                font-size: 1.35rem;
+            }
+            .welcome-start {
+                padding: 16px 12px;
+                font-size: 1.2rem;
+            }
+        }
 
-    .welcome-question {
-        padding: 12px;
-        font-size: 1.35rem;
-    }
-
-    .welcome-start {
-        padding: 16px 12px;
-        font-size: 1.2rem;
-    }
-}
-
-/* Ocultar decoraciones antiguas solo en la pantalla de bienvenida */
-body:has(#screen-welcome:not(.hidden)) .cloud-1,
-body:has(#screen-welcome:not(.hidden)) .cloud-2,
-body:has(#screen-welcome:not(.hidden)) #old-decorations {
-    display: none !important;
-}
+        /* Ocultar decoraciones antiguas y footer en la portada y en la presentación de Zeus */
+        body:has(#screen-cover:not(.hidden)) .cloud-1,
+        body:has(#screen-cover:not(.hidden)) .cloud-2,
+        body:has(#screen-cover:not(.hidden)) #old-decorations,
+        body:has(#screen-cover:not(.hidden)) #main-footer,
+        body:has(#screen-welcome:not(.hidden)) .cloud-1,
+        body:has(#screen-welcome:not(.hidden)) .cloud-2,
+        body:has(#screen-welcome:not(.hidden)) #old-decorations {
+            display: none !important;
+        }
     </style>
 </head>
 <body class="magical-bg min-h-screen text-slate-700 flex flex-col justify-between relative">
 
-    <!-- Floating clouds in the sky -->
+    <!-- Floating clouds in the sky (for inner screens) -->
     <div class="fixed top-10 left-0 text-white text-5xl opacity-80 pointer-events-none cloud-1 z-0">☁️</div>
     <div class="fixed top-24 left-0 text-white text-4xl opacity-70 pointer-events-none cloud-2 z-0">☁️</div>
 
     <!-- Decoración de los demás niveles -->
-<div id="old-decorations" class="fixed inset-0 pointer-events-none z-0 flex flex-col justify-between overflow-hidden opacity-30">
+    <div id="old-decorations" class="fixed inset-0 pointer-events-none z-0 flex flex-col justify-between overflow-hidden opacity-30">
         <div class="flex justify-between p-6">
             <span class="text-6xl sway">🌲</span>
             <span class="text-5xl sway" style="animation-delay: -1s;">🌳</span>
@@ -235,69 +415,530 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
         </div>
     </div>
 
-  <!-- BARRA DE ACCESIBILIDAD -->
-<div class="fixed top-3 right-3 z-50 flex items-center gap-2">
-    <button id="accessibility-btn"
-            onclick="toggleAccessibility()"
-            class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-3 py-2 rounded-full shadow-lg border-2 border-white text-sm">
-        <span id="accessibility-icon">♿</span>
-<span id="accessibility-text">ACCESIBILIDAD</span>
-    </button>
-
-    <button id="font-size-btn"
-            onclick="toggleFontSize()"
-            aria-pressed="false"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-full shadow-lg border-2 border-white text-lg">
-        A+
-    </button>
-</div>
-<main class="relative z-10 flex-grow w-full">
-<!-- ================= PANTALLA 1: PRESENTACIÓN DE ZEUS ================= -->
-
-<!-- ================= PANTALLA PRINCIPAL: GUÍA TU CAMINO ================= -->
-
-<!-- ================= PANTALLA PRINCIPAL: BIENVENIDA ================= -->
-
-<section id="screen-welcome" class="screen w-full">
-    <div class="welcome-forest">
-
-        <div class="welcome-content text-center">
-
-            <!-- PRESENTACIÓN DE ZEUS -->
-            <h1 class="welcome-title speech-target">
-                ¡Hola, soy Zeus!
-            </h1>
-
-            <p class="welcome-message speech-target">
-                Tengo discapacidad visual y me encanta aprender, jugar y descubrir el mundo.
-            </p>
-
-    
-
-            <!-- MENSAJE DE SUS COMPAÑEROS -->
-            <p class="welcome-message speech-target">
-                En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de camino!
-            </p>
-
-            <!-- PREGUNTA PRINCIPAL -->
-            <h2 class="welcome-question speech-target">
-                ¿CREES QUE PUEDES DESCUBRIR LO QUE NO SE VE?
-            </h2>
-
-            <!-- BOTÓN PARA COMENZAR -->
-            <button onclick="goToScreen('screen-map')"
-                    class="welcome-start speech-target">
-                ▶ ¡EMPECEMOS LA AVENTURA!
+    <!-- =================================================================
+         BARRA SUPERIOR DE ACCESIBILIDAD Y TAMAÑO DE LETRA
+         ================================================================= -->
+    <div class="fixed top-3 right-3 z-50 flex items-start gap-3">
+        <!-- Botón Circular de Accesibilidad con icono de persona con bastón blanco + señal de audio -->
+        <div class="relative flex flex-col items-center">
+            <button id="accessibility-btn"
+                    onclick="toggleAccessibilityPanel()"
+                    aria-expanded="false"
+                    aria-controls="accessibility-panel"
+                    aria-label="Herramientas de Accesibilidad"
+                    data-speech="Botón de herramientas de accesibilidad. Oprímelo para abrir las opciones de lectura por voz."
+                    class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-b from-purple-600 to-indigo-700 hover:from-purple-500 hover:to-indigo-600 text-white shadow-xl border-3 border-white flex items-center justify-center transition transform hover:scale-105 cursor-pointer relative">
+                <!-- Icono SVG: Persona con bastón blanco y ondas de audio -->
+                <svg viewBox="0 0 64 64" class="w-9 h-9 md:w-10 md:h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Cabeza -->
+                    <circle cx="24" cy="14" r="5.5" fill="#FFFFFF"/>
+                    <!-- Torso y brazo -->
+                    <path d="M24 22C19.5 22 17 25.5 17 30V38H21V54H25.5V40H28.5V54H33V35L38 39" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Bastón blanco diagonal -->
+                    <line x1="36" y1="37" x2="49" y2="55" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="45.5" y1="50.2" x2="49" y2="55" stroke="#FDE047" stroke-width="3.6" stroke-linecap="round"/>
+                    <!-- Señal / Ondas de audio -->
+                    <path d="M44 16C46.8 18.8 46.8 23.2 44 26" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M49 11.5C53.8 16.3 53.8 25.7 49 30.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <!-- Indicador activo -->
+                <span id="accessibility-dot" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-white"></span>
             </button>
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] md:text-xs font-bold tracking-wide shadow">
+                Accesibilidad
+            </span>
 
+            <!-- Panel desplegable de opciones de Accesibilidad -->
+            <div id="accessibility-panel"
+                 class="hidden absolute top-22 right-0 w-72 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-3 border-purple-400 text-slate-800 z-50">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
+                    <span class="font-bold text-base text-purple-900 flex items-center gap-1.5">
+                        🔊 Narrador de Pantalla
+                    </span>
+                    <button onclick="toggleAccessibilityPanel(false)"
+                            aria-label="Cerrar panel de accesibilidad"
+                            class="w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Activar / Desactivar lectura por voz -->
+                <button id="toggle-voice-btn"
+                        onclick="toggleAccessibility()"
+                        data-speech="Activar o desactivar la lectura por voz de los elementos en pantalla."
+                        class="w-full py-2.5 px-3 rounded-xl font-bold text-sm text-white bg-purple-600 hover:bg-purple-700 shadow transition cursor-pointer mb-3 flex items-center justify-center gap-2">
+                    <span id="accessibility-icon">🔈</span>
+                    <span id="accessibility-text">Activar lectura por voz</span>
+                </button>
+
+                <!-- Control de velocidad de voz (Lenta, Normal, Rápida) -->
+                <div class="mb-2">
+                    <span class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Velocidad de la voz:
+                    </span>
+                    <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Velocidad de lectura por voz">
+                        <button id="rate-slow"
+                                onclick="setSpeechRate(0.72, 'slow')"
+                                data-speech="Velocidad lenta seleccionada."
+                                class="rate-btn py-1.5 px-2 rounded-lg text-xs font-bold border-2 border-slate-200 bg-slate-100 text-slate-700 hover:bg-purple-100 cursor-pointer">
+                            🐢 Lenta
+                        </button>
+                        <button id="rate-normal"
+                                onclick="setSpeechRate(1.0, 'normal')"
+                                data-speech="Velocidad normal seleccionada."
+                                class="rate-btn py-1.5 px-2 rounded-lg text-xs font-bold border-2 border-purple-600 bg-purple-600 text-white cursor-pointer">
+                            🙂 Normal
+                        </button>
+                        <button id="rate-fast"
+                                onclick="setSpeechRate(1.38, 'fast')"
+                                data-speech="Velocidad rápida seleccionada."
+                                class="rate-btn py-1.5 px-2 rounded-lg text-xs font-bold border-2 border-slate-200 bg-slate-100 text-slate-700 hover:bg-purple-100 cursor-pointer">
+                            🐇 Rápida
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-snug mt-2">
+                    Pasa el cursor, haz clic o navega con teclado (Tab) sobre cualquier botón o elemento para escucharlo.
+                </p>
+            </div>
+        </div>
+
+        <!-- Botón de Aumentar / Reducir Tamaño de Letra (A+) -->
+        <div class="flex flex-col items-center">
+            <button id="font-size-btn"
+                    onclick="toggleFontSize()"
+                    aria-pressed="false"
+                    aria-label="Aumentar tamaño de letra"
+                    data-speech="Botón A más. Aumenta o reduce el tamaño de la letra en todo el videojuego."
+                    class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-b from-sky-500 to-blue-700 hover:from-sky-400 hover:to-blue-600 text-white font-extrabold shadow-xl border-3 border-white text-xl md:text-2xl flex items-center justify-center transition transform hover:scale-105 cursor-pointer">
+                A+
+            </button>
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] md:text-xs font-bold tracking-wide shadow">
+                Letra
+            </span>
         </div>
     </div>
-</section>
 
+    <main class="relative z-10 flex-grow w-full">
 
+        <!-- =================================================================
+             PANTALLA 1 (PORTADA PRINCIPAL): GUÍA TU CAMINO
+             ================================================================= -->
+        <section id="screen-cover" class="screen w-full">
+            <div class="cover-scene">
+                <!-- Haces de luz solar entre los árboles -->
+                <div class="sun-rays" aria-hidden="true"></div>
 
+                <!-- Escenario ilustrado estilo bosque clásico luminoso con pinos altos y sendero natural -->
+                <svg class="cover-landscape-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <!-- Claro luminoso al fondo del bosque -->
+                        <radialGradient id="forestClearingGlow" cx="50%" cy="42%" r="55%">
+                            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+                            <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.75"/>
+                            <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#0f291e" stop-opacity="0"/>
+                        </radialGradient>
 
-        <!-- ================= PANTALLA 2: MAPA DE NIVELES ================= -->
+                        <!-- Niebla azulada de profundidad entre troncos lejanos -->
+                        <linearGradient id="distantMist" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.35"/>
+                            <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.65"/>
+                            <stop offset="100%" stop-color="#14532d" stop-opacity="0.95"/>
+                        </linearGradient>
+
+                        <!-- Suelo del bosque iluminado por el sol -->
+                        <linearGradient id="forestFloor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4d7c0f"/>
+                            <stop offset="32%" stop-color="#3f6212"/>
+                            <stop offset="70%" stop-color="#1a3a1a"/>
+                            <stop offset="100%" stop-color="#0f2412"/>
+                        </linearGradient>
+
+                        <!-- Claro de hierba soleada alrededor del camino -->
+                        <radialGradient id="sunlitGrass" cx="50%" cy="62%" r="48%">
+                            <stop offset="0%" stop-color="#bef264" stop-opacity="0.85"/>
+                            <stop offset="50%" stop-color="#65a30d" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#14532d" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <!-- Sendero natural de tierra y piedras -->
+                        <linearGradient id="woodlandTrail" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fef3c7"/>
+                            <stop offset="38%" stop-color="#d6b88d"/>
+                            <stop offset="78%" stop-color="#8c6239"/>
+                            <stop offset="100%" stop-color="#4a3219"/>
+                        </linearGradient>
+
+                        <!-- Textura de corteza para troncos altos -->
+                        <linearGradient id="pineTrunkLeft" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#29170b"/>
+                            <stop offset="62%" stop-color="#5c3a21"/>
+                            <stop offset="88%" stop-color="#a16207"/>
+                            <stop offset="100%" stop-color="#fde047"/>
+                        </linearGradient>
+                        <linearGradient id="pineTrunkRight" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#d97706"/>
+                            <stop offset="18%" stop-color="#6b4226"/>
+                            <stop offset="65%" stop-color="#3b2313"/>
+                            <stop offset="100%" stop-color="#1f1108"/>
+                        </linearGradient>
+
+                        <!-- Follaje de pinos con borde iluminado por el sol -->
+                        <linearGradient id="pineFoliageDark" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#365314"/>
+                            <stop offset="50%" stop-color="#14532d"/>
+                            <stop offset="100%" stop-color="#052e16"/>
+                        </linearGradient>
+                        <linearGradient id="pineFoliageSunlit" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#bef264"/>
+                            <stop offset="45%" stop-color="#4d7c0f"/>
+                            <stop offset="100%" stop-color="#14532d"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Resplandor del cielo azul entre las copas de los árboles -->
+                    <rect x="0" y="0" width="1440" height="720" fill="url(#forestClearingGlow)"/>
+
+                    <!-- Siluetas de pinos lejanos difuminados en la bruma luminosa -->
+                    <g opacity="0.45" fill="#1e463a">
+                        <rect x="535" y="180" width="16" height="440"/>
+                        <rect x="595" y="210" width="12" height="410"/>
+                        <rect x="650" y="240" width="10" height="380"/>
+                        <rect x="785" y="230" width="11" height="390"/>
+                        <rect x="845" y="195" width="15" height="425"/>
+                        <rect x="905" y="170" width="18" height="450"/>
+                        <path d="M510 420 Q560 280 610 420 Z"/>
+                        <path d="M830 410 Q885 260 940 410 Z"/>
+                    </g>
+
+                    <!-- Capa de neblina suave al fondo del sendero -->
+                    <rect x="0" y="380" width="1440" height="300" fill="url(#distantMist)"/>
+
+                    <!-- Suelo del bosque con relieve natural -->
+                    <path d="M0 600 Q380 565 720 595 T1440 585 L1440 900 L0 900 Z" fill="url(#forestFloor)"/>
+                    <ellipse cx="720" cy="660" rx="580" ry="150" fill="url(#sunlitGrass)"/>
+
+                    <!-- Sendero de tierra que serpentea desde el frente hacia la luz del fondo -->
+                    <path d="M525 900 C575 795, 650 740, 682 668 C702 622, 685 598, 706 575 C718 563, 734 563, 744 575 C762 598, 746 628, 774 675 C815 745, 895 800, 965 900 Z"
+                          fill="url(#woodlandTrail)"/>
+
+                    <!-- Piedras naturales bordeando el camino (como en la referencia) -->
+                    <g fill="#57534e" stroke="#292524" stroke-width="1.5">
+                        <ellipse cx="565" cy="872" rx="24" ry="13"/>
+                        <ellipse cx="605" cy="842" rx="18" ry="10" fill="#78716c"/>
+                        <ellipse cx="635" cy="812" rx="14" ry="8"/>
+                        <ellipse cx="892" cy="868" rx="26" ry="14"/>
+                        <ellipse cx="852" cy="838" rx="20" ry="11" fill="#78716c"/>
+                        <ellipse cx="818" cy="810" rx="15" ry="8"/>
+                        <ellipse cx="722" cy="742" rx="16" ry="7" fill="#a8a29e" stroke="none"/>
+                        <ellipse cx="695" cy="705" rx="12" ry="5" fill="#a8a29e" stroke="none"/>
+                    </g>
+
+                    <!-- Troncos de plano medio (izquierda y derecha) -->
+                    <g fill="#261710">
+                        <rect x="295" y="0" width="44" height="690"/>
+                        <rect x="365" y="0" width="34" height="670"/>
+                        <rect x="435" y="40" width="26" height="620" opacity="0.85"/>
+                        <rect x="975" y="30" width="28" height="630" opacity="0.85"/>
+                        <rect x="1045" y="0" width="38" height="675"/>
+                        <rect x="1125" y="0" width="46" height="700"/>
+                    </g>
+
+                    <!-- ÁRBOLES GRANDES DE PRIMER PLANO A LA IZQUIERDA -->
+                    <g class="tree-sway-left">
+                        <!-- Tronco alto con luz dorada en el borde derecho -->
+                        <path d="M62 900 L92 0 L152 0 L176 900 Z" fill="url(#pineTrunkLeft)"/>
+                        <!-- Vetado de corteza -->
+                        <path d="M112 120 L108 420 M132 260 L138 640 M96 510 L92 820" stroke="#1f1108" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+                        <!-- Ramas de pino en capas con bordes soleados -->
+                        <path d="M120 80 C240 95, 390 145, 520 195 C410 215, 270 195, 130 165 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M145 125 C285 135, 435 170, 545 215 C445 225, 315 200, 155 175 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M110 215 C255 230, 420 270, 560 325 C430 340, 275 315, 115 280 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M135 255 C270 265, 415 295, 535 340 C425 350, 290 325, 145 295 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M0 160 C95 175, 195 215, 295 265 C195 285, 85 270, 0 250 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M0 310 C110 320, 230 355, 345 405 C235 420, 105 405, 0 385 Z" fill="url(#pineFoliageDark)"/>
+                    </g>
+
+                    <!-- ÁRBOLES GRANDES DE PRIMER PLANO A LA DERECHA -->
+                    <g class="tree-sway-right">
+                        <!-- Tronco alto robusto a la derecha con luz cálida en el borde izquierdo -->
+                        <path d="M1248 900 L1278 0 L1358 0 L1392 900 Z" fill="url(#pineTrunkRight)"/>
+                        <!-- Vetado de corteza -->
+                        <path d="M1302 90 L1296 460 M1332 220 L1338 690 M1315 520 L1310 850" stroke="#1a0e06" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+                        <!-- Ramas de pino en capas con bordes soleados -->
+                        <path d="M1310 70 C1170 90, 1020 140, 895 195 C1010 215, 1155 190, 1300 160 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M1285 115 C1145 128, 995 168, 875 215 C985 225, 1120 198, 1275 172 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1320 215 C1175 230, 1010 275, 870 330 C1000 345, 1155 315, 1315 280 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M1295 255 C1155 268, 1015 300, 895 345 C1005 355, 1140 328, 1285 298 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1440 165 C1335 180, 1225 220, 1125 270 C1230 290, 1345 275, 1440 255 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1440 315 C1325 328, 1205 365, 1090 415 C1205 430, 1335 412, 1440 392 Z" fill="url(#pineFoliageDark)"/>
+                    </g>
+
+                    <!-- Arbustos, helechos y flores silvestres en primer plano -->
+                    <g>
+                        <!-- Arbustos iluminados a ambos lados del camino -->
+                        <ellipse cx="265" cy="775" rx="145" ry="75" fill="#15803d"/>
+                        <ellipse cx="360" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
+                        <ellipse cx="1175" cy="775" rx="150" ry="78" fill="#15803d"/>
+                        <ellipse cx="1075" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
+
+                        <!-- Helechos y vegetación de primer plano -->
+                        <path d="M0 780 Q130 710 265 825 Q180 860 0 900 Z" fill="#14532d"/>
+                        <path d="M40 815 Q165 755 295 865 Q195 890 40 900 Z" fill="#3f6212"/>
+                        <path d="M1440 770 Q1305 700 1165 825 Q1255 860 1440 900 Z" fill="#14532d"/>
+                        <path d="M1400 810 Q1275 750 1145 865 Q1245 890 1400 900 Z" fill="#3f6212"/>
+
+                        <!-- Pequeñas flores silvestres rosadas, blancas y amarillas -->
+                        <g>
+                            <circle cx="325" cy="755" r="5" fill="#f472b6"/>
+                            <circle cx="342" cy="768" r="4.5" fill="#e879f9"/>
+                            <circle cx="312" cy="772" r="4" fill="#ffffff"/>
+                            <circle cx="435" cy="795" r="4.5" fill="#fde047"/>
+                            <circle cx="465" cy="815" r="4" fill="#ffffff"/>
+
+                            <circle cx="1095" cy="752" r="5" fill="#f472b6"/>
+                            <circle cx="1115" cy="766" r="4.5" fill="#e879f9"/>
+                            <circle cx="1078" cy="770" r="4" fill="#ffffff"/>
+                            <circle cx="985" cy="798" r="4.5" fill="#fde047"/>
+                            <circle cx="955" cy="818" r="4" fill="#ffffff"/>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Capa de luciérnagas / partículas luminosas en movimiento -->
+                <div class="fireflies-layer" aria-hidden="true">
+                    <span class="firefly" style="top: 18%; left: 14%; --dur: 7.2s; --glow: 2.1s;"></span>
+                    <span class="firefly" style="top: 28%; left: 82%; --dur: 8.5s; --glow: 2.8s; animation-delay: -1.5s;"></span>
+                    <span class="firefly" style="top: 42%; left: 22%; --dur: 6.8s; --glow: 2.3s; animation-delay: -3s;"></span>
+                    <span class="firefly" style="top: 35%; left: 74%; --dur: 9.1s; --glow: 2.6s; animation-delay: -2.2s;"></span>
+                    <span class="firefly" style="top: 56%; left: 12%; --dur: 7.6s; --glow: 1.9s; animation-delay: -4s;"></span>
+                    <span class="firefly" style="top: 62%; left: 86%; --dur: 8.2s; --glow: 2.4s; animation-delay: -0.8s;"></span>
+                    <span class="firefly" style="top: 72%; left: 28%; --dur: 6.5s; --glow: 2.2s; animation-delay: -2.7s;"></span>
+                    <span class="firefly" style="top: 68%; left: 70%; --dur: 7.9s; --glow: 2.7s; animation-delay: -3.5s;"></span>
+                    <span class="firefly" style="top: 22%; left: 48%; --dur: 8.8s; --glow: 2.5s; animation-delay: -1.1s;"></span>
+                    <span class="firefly" style="top: 48%; left: 56%; --dur: 7.4s; --glow: 2.0s; animation-delay: -4.2s;"></span>
+                    <span class="firefly" style="top: 78%; left: 52%; --dur: 8.0s; --glow: 2.9s; animation-delay: -1.9s;"></span>
+                    <span class="firefly" style="top: 30%; left: 34%; --dur: 6.9s; --glow: 2.1s; animation-delay: -2.9s;"></span>
+                </div>
+
+                <!-- Contenido principal de la portada (por encima del bosque y las luciérnagas) -->
+                <div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center my-auto px-2">
+
+                    <!-- Título Superior -->
+                    <header class="mb-4 md:mb-6">
+                        <h1 tabindex="0"
+                            data-speech="Título del videojuego: Guía Tu Camino."
+                            class="speech-target adventure-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase leading-tight select-none">
+                            GUÍA TU CAMINO
+                        </h1>
+                    </header>
+
+                    <!-- Logotipo Original de Zeus y su Perro Guía -->
+                    <div class="mb-6 md:mb-8 flex justify-center">
+                        <div tabindex="0"
+                             role="img"
+                             aria-label="Logotipo de Guía Tu Camino con Zeus y su perro guía"
+                             data-speech="Estás tocando el logotipo de Zeus y su perro guía."
+                             class="speech-target logo-medallion cursor-pointer">
+                            <img src="logozeuss.jpg"
+                                 alt="Logotipo original de Guía Tu Camino: Zeus con lentes oscuros y bastón blanco junto a su perro guía"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/320x320/e0f2fe/1e3a8a?text=Coloca+logozeuss.jpg';"
+                                 class="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64">
+                        </div>
+                    </div>
+
+                    <!-- Botón Principal -->
+                    <div class="w-full max-w-md mb-4 md:mb-5">
+                        <button id="btn-start-mission"
+                                onclick="goToScreen('screen-welcome')"
+                                data-speech="Estás tocando el botón Inicia tu misión inclusiva. Oprímelo para comenzar tu aventura."
+                                class="speech-target btn-mission-primary w-full py-4 px-6 md:py-5 md:px-8 rounded-full text-white font-extrabold text-lg sm:text-xl md:text-2xl tracking-wide uppercase cursor-pointer">
+                            ¡INICIA TU MISIÓN INCLUSIVA!
+                        </button>
+                    </div>
+
+                    <!-- Botones Secundarios -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-md mb-6">
+                        <button id="btn-how-to-play"
+                                onclick="openModal('modal-how-to-play')"
+                                data-speech="Estás tocando el botón Cómo jugar."
+                                class="speech-target btn-secondary-pill flex-1 min-w-[155px] py-3 px-5 rounded-full text-sky-900 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <span aria-hidden="true">❓</span>
+                            <span>¿CÓMO JUGAR?</span>
+                        </button>
+
+                        <button id="btn-my-achievements"
+                                onclick="openModal('modal-achievements')"
+                                data-speech="Estás tocando el botón Mis logros."
+                                class="speech-target btn-secondary-pill flex-1 min-w-[155px] py-3 px-5 rounded-full text-amber-900 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <span aria-hidden="true">🏆</span>
+                            <span>MIS LOGROS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frase Inferior -->
+                <footer class="relative z-10 mt-2 mb-1">
+                    <p tabindex="0"
+                       data-speech="¡El camino es de todos. La aventura también!"
+                       class="speech-target cover-tagline px-5 py-2 rounded-full text-sm sm:text-base md:text-lg font-bold tracking-wide text-center shadow-lg">
+                        ¡El camino es de todos. La aventura también!
+                    </p>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VENTANA EMERGENTE (MODAL) 1: ¿CÓMO JUGAR?
+             ================================================================= -->
+        <div id="modal-how-to-play"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modal-howto-title"
+             class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl border-4 border-sky-400 shadow-2xl max-w-lg w-full p-6 md:p-8 relative text-slate-800">
+                <!-- Botón X para cerrar -->
+                <button onclick="closeModal('modal-how-to-play')"
+                        aria-label="Cerrar ventana de instrucciones"
+                        data-speech="Cerrar ventana."
+                        class="speech-target absolute top-4 right-4 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xl flex items-center justify-center transition cursor-pointer">
+                    ✕
+                </button>
+
+                <div class="text-center mb-5">
+                    <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-100 text-3xl mb-2" aria-hidden="true">🧭</span>
+                    <h2 id="modal-howto-title"
+                        tabindex="0"
+                        data-speech="¿Cómo jugar?"
+                        class="speech-target text-2xl md:text-3xl font-extrabold text-blue-900">
+                        ¿Cómo jugar?
+                    </h2>
+                    <p tabindex="0"
+                       data-speech="Acompaña a Zeus y a su perro guía en esta aventura educativa."
+                       class="speech-target text-slate-600 text-sm md:text-base mt-1">
+                        Acompaña a Zeus y a su perro guía en esta aventura educativa:
+                    </p>
+                </div>
+
+                <ol class="space-y-3 mb-6 text-left">
+                    <li tabindex="0"
+                        data-speech="Paso 1: Presiona ¡Inicia tu misión inclusiva! para comenzar."
+                        class="speech-target flex items-start gap-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
+                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+                        <span class="font-semibold text-slate-700 text-base">
+                            Presiona <strong>«¡Inicia tu misión inclusiva!»</strong> para comenzar.
+                        </span>
+                    </li>
+                    <li tabindex="0"
+                        data-speech="Paso 2: Explora los niveles y completa las misiones."
+                        class="speech-target flex items-start gap-3 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">2</span>
+                        <span class="font-semibold text-slate-700 text-base">
+                            Explora los niveles y completa las misiones.
+                        </span>
+                    </li>
+                    <li tabindex="0"
+                        data-speech="Paso 3: Utiliza las herramientas de accesibilidad cuando las necesites."
+                        class="speech-target flex items-start gap-3 bg-purple-50 border-2 border-purple-200 rounded-2xl p-3.5">
+                        <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+                        <span class="font-semibold text-slate-700 text-base">
+                            Utiliza las herramientas de accesibilidad cuando las necesites.
+                        </span>
+                    </li>
+                </ol>
+
+                <button onclick="closeModal('modal-how-to-play')"
+                        data-speech="Botón: ¡Entendido, vamos a jugar! Oprímelo para volver a la portada."
+                        class="speech-target w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-extrabold text-lg shadow-lg transition transform hover:scale-102 cursor-pointer">
+                    ¡Entendido, vamos a jugar!
+                </button>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             VENTANA EMERGENTE (MODAL) 2: MIS LOGROS (ESTRUCTURA PREPARADA)
+             ================================================================= -->
+        <div id="modal-achievements"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modal-achievements-title"
+             class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl max-w-2xl w-full p-6 md:p-8 relative text-slate-800 my-auto">
+                <!-- Botón X para cerrar -->
+                <button onclick="closeModal('modal-achievements')"
+                        aria-label="Cerrar ventana de logros"
+                        data-speech="Cerrar ventana de logros."
+                        class="speech-target absolute top-4 right-4 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xl flex items-center justify-center transition cursor-pointer">
+                    ✕
+                </button>
+
+                <div class="text-center mb-5">
+                    <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-3xl mb-2" aria-hidden="true">🏆</span>
+                    <h2 id="modal-achievements-title"
+                        tabindex="0"
+                        data-speech="Mis logros."
+                        class="speech-target text-2xl md:text-3xl font-extrabold text-amber-900">
+                        Mis logros
+                    </h2>
+                    <p tabindex="0"
+                       data-speech="Consulta tus insignias y desafíos de Guía Tu Camino."
+                       class="speech-target text-slate-600 text-sm md:text-base mt-1">
+                        Consulta tus insignias y desafíos de Guía Tu Camino:
+                    </p>
+                </div>
+
+                <!-- Contenedor donde se renderizan los 4 logros -->
+                <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                    <!-- Dinámico por renderAchievementsModal() -->
+                </div>
+
+                <button onclick="closeModal('modal-achievements')"
+                        data-speech="Botón: Cerrar y volver a la portada."
+                        class="speech-target w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-base md:text-lg shadow-lg transition transform hover:scale-102 cursor-pointer">
+                    Volver a la portada
+                </button>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             PANTALLA 2: PRESENTACIÓN DE ZEUS (CONSERVADA INTACTA)
+             ================================================================= -->
+        <section id="screen-welcome" class="screen hidden w-full">
+            <div class="welcome-forest">
+                <div class="welcome-content text-center">
+                    <!-- PRESENTACIÓN DE ZEUS -->
+                    <h1 class="welcome-title speech-target">
+                        ¡Hola, soy Zeus!
+                    </h1>
+
+                    <p class="welcome-message speech-target">
+                        Tengo discapacidad visual y me encanta aprender, jugar y descubrir el mundo.
+                    </p>
+
+                    <!-- MENSAJE DE SUS COMPAÑEROS -->
+                    <p class="welcome-message speech-target">
+                        En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de camino!
+                    </p>
+
+                    <!-- PREGUNTA PRINCIPAL -->
+                    <h2 class="welcome-question speech-target">
+                        ¿CREES QUE PUEDES DESCUBRIR LO QUE NO SE VE?
+                    </h2>
+
+                    <!-- BOTÓN PARA COMENZAR -->
+                    <button onclick="goToScreen('screen-map')"
+                            class="welcome-start speech-target">
+                        ▶ ¡EMPECEMOS LA AVENTURA!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PANTALLA 3: MAPA DE NIVELES ================= -->
         <section id="screen-map" class="screen hidden w-full">
             <div class="glass-panel rounded-3xl p-6 md:p-10 max-w-3xl mx-auto">
                 <div class="text-center mb-8">
@@ -431,10 +1072,10 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
                 <span class="text-6xl mb-4 block">🦮</span>
                 
                 <div class="my-4 flex justify-center">
-    <img src="perro.png"
-         alt="Perro guía"
-         class="max-w-full w-80 h-auto rounded-2xl shadow-lg">
-</div>
+                    <img src="perro.png"
+                         alt="Perro guía"
+                         class="max-w-full w-80 h-auto rounded-2xl shadow-lg">
+                </div>
 
                 <h2 class="text-3xl font-bold text-slate-800 mb-4 speech-target">🦮 ¿SABÍAS QUE...?</h2>
                 <p class="text-lg text-slate-600 mb-8 leading-relaxed speech-target">
@@ -488,11 +1129,6 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
                     <div id="audio-hint" class="mt-2 text-xs text-slate-500 italic">Haz clic para escuchar el sonido actual</div>
                 </div>
 
-                <!-- ESPACIOS CLAROS PARA LOS ARCHIVOS DE AUDIO DEL USUARIO -->
-                <!-- 
-                    // AQUÍ COLOCARÉ EL AUDIO DE LA AMBULANCIA
-                    // AQUÍ COLOCARÉ EL AUDIO DE LA LLUVIA
-                -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <button onclick="checkAudioAnswer('ambulancia')" class="speech-target bg-white hover:bg-blue-50 border-3 border-blue-400 text-blue-700 font-bold p-6 rounded-2xl shadow-md transition transform hover:scale-105 flex flex-col items-center gap-2 cursor-pointer">
                         <span class="text-4xl">🚑</span>
@@ -551,10 +1187,10 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
                 
                 <!-- ESPACIO PARA IMAGEN DE ZEUS LLEGANDO A LA ESCUELA -->
                 <div class="my-4 flex justify-center">
-    <img src="escuela.png"
-         alt="Zeus llegando a la escuela con su perro guía"
-         class="max-w-full w-full md:w-[500px] h-auto rounded-2xl shadow-lg">
-</div>
+                    <img src="escuela.png"
+                         alt="Zeus llegando a la escuela con su perro guía"
+                         class="max-w-full w-full md:w-[500px] h-auto rounded-2xl shadow-lg">
+                </div>
                 <h2 class="text-3xl font-bold text-slate-800 mb-3 speech-target">🎉 ¡LO LOGRAMOS!</h2>
                 <h3 class="text-xl font-bold text-purple-700 mb-4 speech-target">¡Mira, Zeus llegó a la escuela!</h3>
                 <p class="text-slate-600 mb-4 leading-relaxed speech-target">
@@ -573,23 +1209,146 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
 
     </main>
 
-    <footer class="text-center py-4 text-xs text-slate-500 z-10">
+    <footer id="main-footer" class="text-center py-4 text-xs text-slate-500 z-10">
         GUÍA TU CAMINO &copy; 2026 — Videojuego Educativo Inclusivo
     </footer>
 
     <script>
-        // --- STREAMING_CHUNK:Defining global state variables ---
+        // --- Estado Global ---
         let unlockedLevel = 1;
         let accessibilityActive = false;
+        let speechRate = 1.0;
 
-        // --- STREAMING_CHUNK:Implementing screen navigation helper ---
+        // =================================================================
+        // ESTRUCTURA PREPARADA PARA LOS 4 LOGROS (DESACOPLADA PARA CONECTAR DESPUÉS)
+        // =================================================================
+        const ACHIEVEMENTS_CONFIG = [
+            {
+                id: 'logro-1',
+                title: '¡Brújula de descubrimientos!',
+                conditionText: 'Se desbloquea al completar los niveles 1 y 2.',
+                description: 'Has superado tus primeras dos aventuras. ¡Tu camino apenas comienza!',
+                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 1 más adelante
+            },
+            {
+                id: 'logro-2',
+                title: '¡Más allá de los sentidos!',
+                conditionText: 'Se desbloquea al completar los niveles 4 y 5.',
+                description: 'Has demostrado que existen muchas formas de explorar y descubrir el mundo.',
+                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 2 más adelante
+            },
+            {
+                id: 'logro-3',
+                title: '¡Leyenda de Guía Tu Camino!',
+                conditionText: 'Se desbloquea al completar los siete niveles.',
+                description: '¡Lo conseguiste! Completaste los siete niveles y te convertiste en un gran explorador.',
+                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 3 más adelante
+            },
+            {
+                id: 'logro-4',
+                title: '¡Héroe fuera del juego!',
+                conditionText: 'Desafío especial de inclusión en la vida cotidiana.',
+                description: 'Hay aventuras que no terminan cuando apagas el juego… ¿te atreves a descubrir cómo desbloquear este logro?',
+                badgeImage: '', // <-- Aquí agregaremos la ruta de la insignia 4 más adelante
+                isSpecial: true
+            }
+        ];
+
+        function getSavedAchievements() {
+            try {
+                return JSON.parse(localStorage.getItem('gtc_achievements') || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function renderAchievementsModal() {
+            const grid = document.getElementById('achievements-grid');
+            if (!grid) return;
+            const saved = getSavedAchievements();
+
+            grid.innerHTML = ACHIEVEMENTS_CONFIG.map((item, idx) => {
+                const isUnlocked = Boolean(saved[item.id]);
+                const badgeSlot = item.badgeImage
+                    ? `<img src="${item.badgeImage}" alt="Insignia ${item.title}" class="w-16 h-16 object-contain ${isUnlocked ? '' : 'grayscale opacity-50'}">`
+                    : `<div class="w-16 h-16 rounded-2xl border-2 border-dashed ${isUnlocked ? 'border-amber-500 bg-amber-100 text-amber-700' : 'border-slate-300 bg-slate-100 text-slate-400'} flex flex-col items-center justify-center text-center p-1">
+                           <span class="text-xl">${isUnlocked ? '🏅' : '🔒'}</span>
+                           <span class="text-[9px] font-bold leading-tight">Insignia ${idx + 1}</span>
+                       </div>`;
+
+                return `
+                    <article tabindex="0"
+                             data-speech="${item.title}. Estado: ${isUnlocked ? 'Desbloqueado' : 'Bloqueado'}. ${item.description}"
+                             class="speech-target rounded-2xl p-4 border-2 transition flex flex-col justify-between ${isUnlocked ? 'bg-amber-50/90 border-amber-400 shadow-md' : 'bg-slate-50 border-slate-200'}">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="shrink-0">${badgeSlot}</div>
+                                <div class="text-left">
+                                    <span class="inline-block text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full mb-1 ${isUnlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                                        ${isUnlocked ? '✅ Desbloqueado' : '🔒 Bloqueado'}
+                                    </span>
+                                    <h3 class="font-extrabold text-base text-slate-800 leading-tight">${item.title}</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-2">${item.description}</p>
+                        </div>
+                        <p class="text-[11px] font-semibold text-slate-500 border-t border-slate-200 pt-2">
+                            ${item.conditionText}
+                        </p>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =================================================================
+        // CONTROL DE VENTANAS EMERGENTES (MODALES DE PORTADA)
+        // =================================================================
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            if (modalId === 'modal-achievements') {
+                renderAchievementsModal();
+            }
+            modal.classList.remove('hidden');
+            const firstFocusable = modal.querySelector('h2, button');
+            if (firstFocusable) firstFocusable.focus();
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            if (modalId === 'modal-how-to-play') {
+                document.getElementById('btn-how-to-play')?.focus();
+            } else if (modalId === 'modal-achievements') {
+                document.getElementById('btn-my-achievements')?.focus();
+            }
+        }
+
+        // Cerrar modales o panel de accesibilidad con tecla Escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['modal-how-to-play', 'modal-achievements'].forEach(id => {
+                    const m = document.getElementById(id);
+                    if (m && !m.classList.contains('hidden')) closeModal(id);
+                });
+                const accPanel = document.getElementById('accessibility-panel');
+                if (accPanel && !accPanel.classList.contains('hidden')) {
+                    toggleAccessibilityPanel(false);
+                }
+            }
+        });
+
+        // =================================================================
+        // NAVEGACIÓN ENTRE PANTALLAS (SIN ALTERAR PANTALLAS EXISTENTES)
+        // =================================================================
         function goToScreen(screenId) {
-                // Detener el sonido del Nivel 4 al cambiar de pantalla
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-        currentAudio = null;
-    }
+            // Detener el sonido del Nivel 4 al cambiar de pantalla
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                currentAudio = null;
+            }
             document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
             document.getElementById(screenId).classList.remove('hidden');
             window.scrollTo(0, 0);
@@ -611,38 +1370,80 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             speakCurrentScreen();
         }
 
-        // --- STREAMING_CHUNK:Implementing accessibility voice synthesis ---
+        // =================================================================
+        // ACCESIBILIDAD Y SÍNTESIS DE VOZ (INDEPENDIENTE DE LA VOZ DE ZEUS)
+        // =================================================================
+        function toggleAccessibilityPanel(forceState) {
+            const panel = document.getElementById('accessibility-panel');
+            const btn = document.getElementById('accessibility-btn');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !shouldOpen);
+            btn.setAttribute('aria-expanded', String(shouldOpen));
+        }
+
         function toggleAccessibility() {
             accessibilityActive = !accessibilityActive;
             const btnText = document.getElementById('accessibility-text');
             const icon = document.getElementById('accessibility-icon');
+            const dot = document.getElementById('accessibility-dot');
+            const toggleBtn = document.getElementById('toggle-voice-btn');
+
             if (accessibilityActive) {
-                btnText.innerText = "ACCESIBILIDAD (ON)";
-                icon.style.filter = "drop-shadow(0 0 4px gold)";
+                btnText.innerText = "Lectura por voz: ACTIVADA";
+                icon.innerText = "🔊";
+                dot.classList.remove('hidden');
+                toggleBtn.classList.remove('bg-purple-600', 'hover:bg-purple-700');
+                toggleBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
                 speakText("Lectura por voz activada.");
             } else {
                 window.speechSynthesis.cancel();
-                btnText.innerText = "ACCESIBILIDAD (OFF)";
-                icon.style.filter = "none";
+                btnText.innerText = "Activar lectura por voz";
+                icon.innerText = "🔈";
+                dot.classList.add('hidden');
+                toggleBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                toggleBtn.classList.add('bg-purple-600', 'hover:bg-purple-700');
             }
         }
+
+        function setSpeechRate(rateValue, modeKey) {
+            speechRate = rateValue;
+            document.querySelectorAll('.rate-btn').forEach(btn => {
+                btn.classList.remove('border-purple-600', 'bg-purple-600', 'text-white');
+                btn.classList.add('border-slate-200', 'bg-slate-100', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById(`rate-${modeKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-200', 'bg-slate-100', 'text-slate-700');
+                activeBtn.classList.add('border-purple-600', 'bg-purple-600', 'text-white');
+            }
+            if (accessibilityActive) {
+                const label = modeKey === 'slow' ? 'lenta' : modeKey === 'fast' ? 'rápida' : 'normal';
+                speakText(`Velocidad ${label} aplicada.`);
+            }
+        }
+
         function toggleFontSize() {
-    const fontButton = document.getElementById('font-size-btn');
-
-    const isActive = document.documentElement.classList.toggle('large-text');
-
-    fontButton.innerText = isActive ? 'A-' : 'A+';
-    fontButton.setAttribute('aria-pressed', isActive);
-}
-
+            const fontButton = document.getElementById('font-size-btn');
+            const isActive = document.documentElement.classList.toggle('large-text');
+            fontButton.innerText = isActive ? 'A-' : 'A+';
+            fontButton.setAttribute('aria-pressed', String(isActive));
+            if (accessibilityActive) {
+                speakText(isActive ? "Tamaño de letra grande activado." : "Tamaño de letra normal restaurado.");
+            }
+        }
 
         function speakText(text) {
-            if (!accessibilityActive) return;
+            if (!accessibilityActive || !text) return;
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'es-ES';
-            utterance.rate = 1.0;
+            utterance.rate = speechRate;
             window.speechSynthesis.speak(utterance);
+        }
+
+        function getElementSpeechText(el) {
+            if (!el) return "";
+            return el.getAttribute('data-speech') || el.getAttribute('aria-label') || el.innerText || "";
         }
 
         function speakCurrentScreen() {
@@ -650,23 +1451,45 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             setTimeout(() => {
                 const activeScreen = document.querySelector('.screen:not(.hidden)');
                 if (!activeScreen) return;
+                // En la portada principal no se adelanta ninguna presentación automática;
+                // solo se leen los elementos cuando el usuario los toca, pasa el cursor o enfoca.
+                if (activeScreen.id === 'screen-cover') return;
+
                 const targets = activeScreen.querySelectorAll('.speech-target');
                 let combinedText = "";
-                targets.forEach(t => { combinedText += t.innerText + ". "; });
+                targets.forEach(t => { combinedText += getElementSpeechText(t) + ". "; });
                 if (combinedText) speakText(combinedText);
             }, 300);
         }
 
-        // Event listener for touch/click accessibility readout
+        // Lectura al hacer clic / tocar
         document.addEventListener('click', (e) => {
             if (!accessibilityActive) return;
-            const target = e.target.closest('.speech-target, button, h1, h2, h3, p');
-            if (target && target.innerText) {
-                speakText(target.innerText);
-            }
+            const target = e.target.closest('[data-speech], .speech-target, button, h1, h2, h3, p');
+            const text = getElementSpeechText(target);
+            if (text) speakText(text);
         });
 
-        // --- STREAMING_CHUNK:Updating map unlock states ---
+        // Lectura al navegar con teclado (focus)
+        document.addEventListener('focusin', (e) => {
+            if (!accessibilityActive) return;
+            const target = e.target.closest('[data-speech], .speech-target, button, h1, h2, h3, p');
+            const text = getElementSpeechText(target);
+            if (text) speakText(text);
+        });
+
+        // Lectura suave al pasar el mouse en la portada y modales
+        let lastHoveredTarget = null;
+        document.addEventListener('mouseover', (e) => {
+            if (!accessibilityActive) return;
+            const target = e.target.closest('[data-speech], .speech-target');
+            if (!target || target === lastHoveredTarget) return;
+            lastHoveredTarget = target;
+            const text = getElementSpeechText(target);
+            if (text) speakText(text);
+        });
+
+        // --- Updating map unlock states ---
         function updateMapBadges() {
             for (let i = 2; i <= 5; i++) {
                 const btn = document.getElementById(`btn-level-${i}`);
@@ -701,7 +1524,7 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             goToScreen('screen-map');
         }
 
-        // --- STREAMING_CHUNK:Level 1 Logic (Conoce a Zeus) ---
+        // --- Level 1 Logic (Conoce a Zeus) ---
         const l1Questions = [
             { q: "¿Cómo se llama el personaje principal?", options: ["Zeus", "Mateo", "Lucas"], correct: 0 },
             { q: "¿Qué discapacidad tiene Zeus?", options: ["Discapacidad auditiva", "Discapacidad visual", "Discapacidad motriz"], correct: 1 },
@@ -752,7 +1575,7 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             }
         }
 
-        // --- STREAMING_CHUNK:Level 2 Logic (El Perro Guía) ---
+        // --- Level 2 Logic (El Perro Guía) ---
         const l2Questions = [
             { q: "Un perro guía ayuda a una persona ciega a desplazarse.", answer: true },
             { q: "Podemos acariciar a un perro guía mientras está trabajando sin pedir permiso.", answer: false },
@@ -803,7 +1626,7 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             }
         }
 
-        // --- STREAMING_CHUNK:Level 3 Logic (Memorama) ---
+        // --- Level 3 Logic (Memorama) ---
         const memoryItems = [
             { id: 1, name: "Perro guía", icon: "🦮" },
             { id: 2, name: "Ojos", icon: "👀" },
@@ -895,36 +1718,35 @@ body:has(#screen-welcome:not(.hidden)) #old-decorations {
             renderMemoryGrid();
         }
 
-        // --- STREAMING_CHUNK:Level 4 Logic (Escucha con Atención) ---
-       
-let currentAudioTarget = 'lluvia';
-let currentAudio = null;
+        // --- Level 4 Logic (Escucha con Atención) ---
+        let currentAudioTarget = 'lluvia';
+        let currentAudio = null;
+
         function initLevel4() {
             currentAudioTarget = Math.random() > 0.5 ? 'ambulancia' : 'lluvia';
             document.getElementById('l4-feedback').innerText = "";
             document.getElementById('audio-hint').innerText = "Haz clic para escuchar el sonido actual";
         }
 
-    function playCurrentAudio() {
+        function playCurrentAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
 
-    // Detener cualquier sonido anterior
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
+            currentAudio = new Audio(
+                currentAudioTarget === 'ambulancia'
+                    ? 'ambulancia mp3.mp3'
+                    : 'lluvia.mp3.mp3'
+            );
 
-    currentAudio = new Audio(
-        currentAudioTarget === 'ambulancia'
-            ? 'ambulancia mp3.mp3'
-            : 'lluvia.mp3.mp3'
-    );
+            currentAudio.volume = 0.8;
 
-    currentAudio.volume = 0.8;
+            currentAudio.play().catch(error => {
+                console.log("No se pudo reproducir el audio:", error);
+            });
+        }
 
-    currentAudio.play().catch(error => {
-        console.log("No se pudo reproducir el audio:", error);
-    });
-}
         function checkAudioAnswer(answer) {
             const feedback = document.getElementById('l4-feedback');
             if (answer === currentAudioTarget) {
@@ -937,7 +1759,7 @@ let currentAudio = null;
             }
         }
 
-        // --- STREAMING_CHUNK:Level 5 Minigame Logic with School Goal (Aventura Infantil Camino a la Escuela) ---
+        // --- Level 5 Minigame Logic with School Goal (Aventura Infantil Camino a la Escuela) ---
         let canvas, ctx;
         let player = { x: 40, y: 130, size: 24, speed: 4 };
         let canes = [];
@@ -956,14 +1778,12 @@ let currentAudio = null;
             player.x = 40;
             player.y = 130;
 
-            // Spawn 3 white canes (bastones blancos 🦯)
             canes = [
                 { x: 130, y: 80, collected: false },
                 { x: 210, y: 200, collected: false },
                 { x: 270, y: 120, collected: false }
             ];
 
-            // Spawn 3 stones (piedras 🪨 obstáculos)
             stones = [
                 { x: 100, y: 180, size: 20 },
                 { x: 190, y: 70, size: 20 },
@@ -982,7 +1802,6 @@ let currentAudio = null;
             if (direction === 'left') player.x -= step;
             if (direction === 'right') player.x += step;
 
-            // Boundary checks
             if (player.x < 10) player.x = 10;
             if (player.x > canvas.width - 30) player.x = canvas.width - 30;
             if (player.y < 20) player.y = 20;
@@ -991,7 +1810,6 @@ let currentAudio = null;
             checkCollisions();
         }
 
-        // Keyboard support for computer
         window.addEventListener('keydown', (e) => {
             if (document.getElementById('screen-level-5').classList.contains('hidden')) return;
             if (e.key === 'ArrowUp') { setMove('up'); e.preventDefault(); }
@@ -1001,7 +1819,6 @@ let currentAudio = null;
         });
 
         function checkCollisions() {
-            // Check canes
             canes.forEach(cane => {
                 if (!cane.collected) {
                     let dist = Math.hypot(player.x - cane.x, player.y - cane.y);
@@ -1014,7 +1831,6 @@ let currentAudio = null;
                 }
             });
 
-            // Check stones
             stones.forEach(stone => {
                 let dist = Math.hypot(player.x - stone.x, player.y - stone.y);
                 if (dist < 22) {
@@ -1027,7 +1843,6 @@ let currentAudio = null;
                 }
             });
 
-            // Check School Goal (requires all 3 canes collected)
             let inSchoolX = player.x >= school.x - 15 && player.x <= school.x + school.width;
             let inSchoolY = player.y >= school.y - 15 && player.y <= school.y + school.height;
             if (inSchoolX && inSchoolY) {
@@ -1048,12 +1863,10 @@ let currentAudio = null;
         function updateGame() {
             if (!gameActive) return;
 
-            // Draw landscape path background
-            ctx.fillStyle = "#d1fae5"; // green soft meadow
+            ctx.fillStyle = "#d1fae5";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Draw path winding through
-            ctx.fillStyle = "#fef3c7"; // sandy path
+            ctx.fillStyle = "#fef3c7";
             ctx.beginPath();
             ctx.moveTo(0, 150);
             ctx.bezierCurveTo(130, 50, 270, 250, 400, 150);
@@ -1061,36 +1874,29 @@ let currentAudio = null;
             ctx.bezierCurveTo(270, 320, 130, 120, 0, 220);
             ctx.fill();
 
-            // Draw trees decoration
             ctx.font = "24px sans-serif";
             ctx.fillText("🌲", 20, 40);
             ctx.fillText("🌳", 200, 45);
             ctx.fillText("🌼", 140, 40);
             ctx.fillText("🌿", 180, 270);
 
-            // DRAW SCHOOL META (🏫) AT THE END OF THE PATH
-            // School building base
-            ctx.fillStyle = "#f43f5e"; // rose/red brick school building
+            ctx.fillStyle = "#f43f5e";
             ctx.fillRect(school.x, school.y + 15, school.width, school.height - 15);
-            // School roof
-            ctx.fillStyle = "#3b82f6"; // blue roof
+            ctx.fillStyle = "#3b82f6";
             ctx.beginPath();
             ctx.moveTo(school.x - 5, school.y + 15);
             ctx.lineTo(school.x + school.width / 2, school.y - 10);
             ctx.lineTo(school.x + school.width + 5, school.y + 15);
             ctx.closePath();
             ctx.fill();
-            // School door & windows
-            ctx.fillStyle = "#fbbf24"; // yellow door
+            ctx.fillStyle = "#fbbf24";
             ctx.fillRect(school.x + 20, school.y + 30, 15, 20);
-            ctx.fillStyle = "#ffffff"; // windows
+            ctx.fillStyle = "#ffffff";
             ctx.fillRect(school.x + 6, school.y + 20, 10, 10);
             ctx.fillRect(school.x + 39, school.y + 20, 10, 10);
-            // School label sign above
             ctx.font = "16px sans-serif";
             ctx.fillText("🏫", school.x + 15, school.y - 15);
 
-            // Draw canes (🦯)
             canes.forEach(cane => {
                 if (!cane.collected) {
                     ctx.font = "22px sans-serif";
@@ -1098,37 +1904,30 @@ let currentAudio = null;
                 }
             });
 
-            // Draw stones (🪨)
             stones.forEach(stone => {
                 ctx.font = "20px sans-serif";
                 ctx.fillText("🪨", stone.x, stone.y);
             });
 
-            // Draw Zeus player custom avatar with black hair and dark sunglasses representing visual impairment
             ctx.save();
             ctx.translate(player.x, player.y);
             
-            // Body / Shirt (Blue)
             ctx.fillStyle = "#3b82f6";
             ctx.fillRect(-6, 2, 12, 14);
             
-            // Head (Skin tone)
             ctx.fillStyle = "#fde047";
             ctx.beginPath();
             ctx.arc(0, -5, 8, 0, Math.PI * 2);
             ctx.fill();
 
-            // Black Hair (Pelo negro)
             ctx.fillStyle = "#1e293b";
             ctx.beginPath();
             ctx.arc(0, -8, 8, Math.PI, Math.PI * 2);
             ctx.fill();
 
-            // Dark Sunglasses (Lentes oscuros)
             ctx.fillStyle = "#0f172a";
             ctx.fillRect(-6, -7, 12, 4);
 
-            // White cane held or nearby indicator
             ctx.fillStyle = "#f8fafc";
             ctx.fillRect(6, -2, 2, 16);
 
