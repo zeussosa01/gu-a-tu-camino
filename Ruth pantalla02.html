@@ -904,7 +904,12 @@
                             </div>
                         </div>
                     </div>
-
+<!-- Imagen de Zeus y su perro en la mochila -->
+<div class="w-full flex justify-center mb-5">
+    <img src="ultima.imagen.png"
+         alt="Zeus y su perro guía presentando la mochila de aprendizajes"
+         class="w-full max-w-2xl h-auto object-contain rounded-2xl">
+</div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- RECURSO 1 -->
                         <article class="bg-white rounded-2xl p-4 border-2 border-emerald-200 flex flex-col justify-between shadow-sm">
@@ -1290,8 +1295,8 @@ function readCurrentScreenContent() {
             const slot = document.getElementById('ending-zeus-image-slot');
             if (slot) slot.classList.add('speaking-glow');
 
-            const farewellMsg = '¡Lo lograste! Has recorrido Guía Tu Camino y aprendido que la inclusión también se construye con nuestras acciones. ¡Pero la aventura de aprender no termina aquí! También puedes continuar aprendiendo en la Mochila de aprendizajes.';
-            speakText(farewellMsg, true);
+         const farewellMsg = '¡Lo lograste! Has recorrido Guía Tu Camino y aprendido que la inclusión también se construye con nuestras acciones. ¡Pero la aventura de aprender no termina aquí! También puedes continuar aprendiendo en la Mochila de aprendizajes que encontrarás aquí abajo, con videos y recursos para seguir construyendo un mundo más accesible.';
+           speakText(farewellMsg, false);
 
             setTimeout(() => {
                 if (slot) slot.classList.remove('speaking-glow');
