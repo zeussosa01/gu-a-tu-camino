@@ -51,7 +51,7 @@
         }
 
         /* =================================================================
-           NUEVA PORTADA PRINCIPAL (#screen-cover) - BOSQUE CLÁSICO LUMINOSO
+           ESCENARIO BOSQUE CLÁSICO LUMINOSO (COMPARTIDO POR PORTADA Y PANTALLA 2)
            ================================================================= */
         .cover-scene {
             position: relative;
@@ -63,11 +63,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 5.5rem 1rem 1.25rem;
-            /* Cielo azul claro y resplandor solar entre los árboles */
             background: linear-gradient(180deg, #1d8fe1 0%, #56ccf2 32%, #bae6fd 58%, #1e4620 100%);
         }
 
-        /* Haces de luz solar diagonales filtrándose entre los pinos */
         .sun-rays {
             position: absolute;
             inset: 0;
@@ -83,7 +81,6 @@
             100% { opacity: 1; transform: translateX(8px); }
         }
 
-        /* Capas de paisaje estilizado (pinos altos, claro luminoso, sendero rocoso y helechos) */
         .cover-landscape-svg {
             position: absolute;
             inset: 0;
@@ -236,149 +233,76 @@
             outline-offset: 3px;
         }
 
-        /* ===== PANTALLA 2: PRESENTACIÓN DE ZEUS (#screen-welcome) ===== */
-        .welcome-forest {
+        /* =================================================================
+           ESTILOS EXCLUSIVOS PANTALLA 2: PRESENTACIÓN DE ZEUS (#screen-welcome)
+           ================================================================= */
+        .zeus-portrait-slot {
             position: relative;
-            width: 100%;
-            min-height: 100vh;
-            box-sizing: border-box;
-            overflow: hidden;
-            padding: 90px 16px 35px;
-            background-image: url('portada.completa.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 55%, rgba(224, 242, 254, 0.92) 100%);
+            border: 4px solid #ffffff;
+            box-shadow:
+                0 12px 26px rgba(15, 23, 42, 0.32),
+                0 0 0 5px rgba(56, 189, 248, 0.45);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .zeus-portrait-slot:hover,
+        .zeus-portrait-slot:focus-visible {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 16px 32px rgba(15, 23, 42, 0.38),
+                0 0 0 6px rgba(253, 224, 71, 0.85);
         }
 
-        .welcome-content {
-            position: relative;
-            z-index: 2;
-            max-width: 850px;
-            margin: auto;
+        /* Animación activa mientras Zeus habla */
+        .zeus-speaking {
+            animation: zeusTalkingBounce 0.65s ease-in-out infinite alternate !important;
+            box-shadow:
+                0 14px 30px rgba(37, 99, 235, 0.45),
+                0 0 0 6px #fde047,
+                0 0 32px rgba(253, 224, 71, 0.95) !important;
+        }
+        @keyframes zeusTalkingBounce {
+            0%   { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-6px) scale(1.035); }
         }
 
-        .welcome-title {
+        /* Ondas sonoras animadas cuando Zeus habla */
+        .sound-wave-bar {
             display: inline-block;
-            padding: 12px 28px;
-            color: #173c50;
-            background: linear-gradient(#ffe5a8, #d99b48);
-            border: 5px solid #9b5b25;
-            border-radius: 22px;
-            box-shadow: 0 7px 0 #75431e;
-            font-size: clamp(2rem, 5vw, 3.6rem);
-            font-weight: 900;
-            text-shadow: 2px 3px white;
+            width: 4px;
+            height: 14px;
+            border-radius: 9999px;
+            background-color: #2563eb;
+            animation: soundWavePulse 0.55s ease-in-out infinite alternate;
+        }
+        .sound-wave-bar:nth-child(2) { animation-delay: 0.15s; height: 20px; }
+        .sound-wave-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+        @keyframes soundWavePulse {
+            0%   { transform: scaleY(0.45); }
+            100% { transform: scaleY(1.15); }
         }
 
-        .welcome-message {
-            max-width: 760px;
-            margin: 18px auto;
-            padding: 16px 24px;
-            border: 4px solid #f0c879;
-            border-radius: 45px;
-            background: #fff4d9;
-            color: #173746;
-            font-size: clamp(1.05rem, 2.5vw, 1.5rem);
-            font-weight: 700;
-            line-height: 1.4;
-            box-shadow: 0 6px 12px #174b3540;
+        .zeus-dialogue-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border: 4px solid #38bdf8;
+            box-shadow:
+                0 8px 0 #0284c7,
+                0 16px 30px rgba(15, 23, 42, 0.28);
         }
 
-        .welcome-characters {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 12px;
-            min-height: 330px;
-            margin: 12px auto;
-        }
-
-        .welcome-characters img {
-            max-height: 430px;
-            width: auto;
-            max-width: 90%;
-            object-fit: contain;
-            background: transparent;
-            filter: drop-shadow(0 8px 5px #173c3c66);
-        }
-
-        .welcome-question {
-            margin: 18px auto;
-            padding: 16px;
-            max-width: 850px;
-            border: 5px solid #9b5b25;
-            border-radius: 22px;
-            background: linear-gradient(#ffe9ae, #e8b75e);
-            color: #542477;
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            font-weight: 1000;
-            line-height: 1.15;
-            text-align: center;
-            text-shadow: 2px 2px white;
-            box-shadow: 0 7px 0 #75431e;
-        }
-
-        .welcome-start {
-            display: block;
-            width: min(100%, 680px);
-            margin: 22px auto 0;
-            padding: 20px 18px;
-            border: 5px solid #d5f4a0;
-            border-radius: 60px;
-            background: linear-gradient(180deg, #54d900, #168b19);
-            color: white;
-            font-size: clamp(1.3rem, 3.5vw, 2rem);
-            font-weight: 1000;
-            text-shadow: 2px 3px #155b16;
-            box-shadow: 0 8px 0 #145b24, 0 12px 20px #143d2b66;
-            cursor: pointer;
-            transition: transform .2s;
-        }
-
-        .welcome-start:hover {
-            transform: scale(1.03);
+        .zeus-question-banner {
+            background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+            border: 4px solid #ffffff;
+            color: #1e3a8a;
+            box-shadow:
+                0 6px 0 #ca8a04,
+                0 12px 24px rgba(15, 23, 42, 0.28);
         }
 
         @media (max-width: 600px) {
             .cover-scene {
                 padding-top: 5.8rem;
-            }
-            .welcome-forest {
-                width: 100%;
-                min-height: 100svh;
-                padding: 85px 14px 25px;
-                border-radius: 0;
-                box-sizing: border-box;
-            }
-            .welcome-content {
-                width: 100%;
-                max-width: 100%;
-            }
-            .welcome-title {
-                max-width: 100%;
-                padding: 10px 18px;
-                font-size: 2rem;
-            }
-            .welcome-characters {
-                min-height: 230px;
-                margin: 12px auto;
-            }
-            .welcome-characters img {
-                max-height: 300px;
-                max-width: 90%;
-            }
-            .welcome-message {
-                padding: 12px 15px;
-                font-size: 1rem;
-                border-radius: 24px;
-            }
-            .welcome-question {
-                padding: 12px;
-                font-size: 1.35rem;
-            }
-            .welcome-start {
-                padding: 16px 12px;
-                font-size: 1.2rem;
             }
         }
 
@@ -389,7 +313,8 @@
         body:has(#screen-cover:not(.hidden)) #main-footer,
         body:has(#screen-welcome:not(.hidden)) .cloud-1,
         body:has(#screen-welcome:not(.hidden)) .cloud-2,
-        body:has(#screen-welcome:not(.hidden)) #old-decorations {
+        body:has(#screen-welcome:not(.hidden)) #old-decorations,
+        body:has(#screen-welcome:not(.hidden)) #main-footer {
             display: none !important;
         }
     </style>
@@ -428,20 +353,14 @@
                     aria-label="Herramientas de Accesibilidad"
                     data-speech="Botón de herramientas de accesibilidad. Oprímelo para abrir las opciones de lectura por voz."
                     class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-b from-purple-600 to-indigo-700 hover:from-purple-500 hover:to-indigo-600 text-white shadow-xl border-3 border-white flex items-center justify-center transition transform hover:scale-105 cursor-pointer relative">
-                <!-- Icono SVG: Persona con bastón blanco y ondas de audio -->
                 <svg viewBox="0 0 64 64" class="w-9 h-9 md:w-10 md:h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Cabeza -->
                     <circle cx="24" cy="14" r="5.5" fill="#FFFFFF"/>
-                    <!-- Torso y brazo -->
                     <path d="M24 22C19.5 22 17 25.5 17 30V38H21V54H25.5V40H28.5V54H33V35L38 39" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Bastón blanco diagonal -->
                     <line x1="36" y1="37" x2="49" y2="55" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
                     <line x1="45.5" y1="50.2" x2="49" y2="55" stroke="#FDE047" stroke-width="3.6" stroke-linecap="round"/>
-                    <!-- Señal / Ondas de audio -->
                     <path d="M44 16C46.8 18.8 46.8 23.2 44 26" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
                     <path d="M49 11.5C53.8 16.3 53.8 25.7 49 30.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
                 </svg>
-                <!-- Indicador activo -->
                 <span id="accessibility-dot" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-white"></span>
             </button>
             <span class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] md:text-xs font-bold tracking-wide shadow">
@@ -526,13 +445,11 @@
              ================================================================= -->
         <section id="screen-cover" class="screen w-full">
             <div class="cover-scene">
-                <!-- Haces de luz solar entre los árboles -->
                 <div class="sun-rays" aria-hidden="true"></div>
 
                 <!-- Escenario ilustrado estilo bosque clásico luminoso con pinos altos y sendero natural -->
                 <svg class="cover-landscape-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <defs>
-                        <!-- Claro luminoso al fondo del bosque -->
                         <radialGradient id="forestClearingGlow" cx="50%" cy="42%" r="55%">
                             <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
                             <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.75"/>
@@ -540,14 +457,12 @@
                             <stop offset="100%" stop-color="#0f291e" stop-opacity="0"/>
                         </radialGradient>
 
-                        <!-- Niebla azulada de profundidad entre troncos lejanos -->
                         <linearGradient id="distantMist" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.35"/>
                             <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.65"/>
                             <stop offset="100%" stop-color="#14532d" stop-opacity="0.95"/>
                         </linearGradient>
 
-                        <!-- Suelo del bosque iluminado por el sol -->
                         <linearGradient id="forestFloor" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#4d7c0f"/>
                             <stop offset="32%" stop-color="#3f6212"/>
@@ -555,14 +470,12 @@
                             <stop offset="100%" stop-color="#0f2412"/>
                         </linearGradient>
 
-                        <!-- Claro de hierba soleada alrededor del camino -->
                         <radialGradient id="sunlitGrass" cx="50%" cy="62%" r="48%">
                             <stop offset="0%" stop-color="#bef264" stop-opacity="0.85"/>
                             <stop offset="50%" stop-color="#65a30d" stop-opacity="0.55"/>
                             <stop offset="100%" stop-color="#14532d" stop-opacity="0"/>
                         </radialGradient>
 
-                        <!-- Sendero natural de tierra y piedras -->
                         <linearGradient id="woodlandTrail" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#fef3c7"/>
                             <stop offset="38%" stop-color="#d6b88d"/>
@@ -570,7 +483,6 @@
                             <stop offset="100%" stop-color="#4a3219"/>
                         </linearGradient>
 
-                        <!-- Textura de corteza para troncos altos -->
                         <linearGradient id="pineTrunkLeft" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stop-color="#29170b"/>
                             <stop offset="62%" stop-color="#5c3a21"/>
@@ -584,7 +496,6 @@
                             <stop offset="100%" stop-color="#1f1108"/>
                         </linearGradient>
 
-                        <!-- Follaje de pinos con borde iluminado por el sol -->
                         <linearGradient id="pineFoliageDark" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#365314"/>
                             <stop offset="50%" stop-color="#14532d"/>
@@ -597,10 +508,8 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Resplandor del cielo azul entre las copas de los árboles -->
                     <rect x="0" y="0" width="1440" height="720" fill="url(#forestClearingGlow)"/>
 
-                    <!-- Siluetas de pinos lejanos difuminados en la bruma luminosa -->
                     <g opacity="0.45" fill="#1e463a">
                         <rect x="535" y="180" width="16" height="440"/>
                         <rect x="595" y="210" width="12" height="410"/>
@@ -612,18 +521,14 @@
                         <path d="M830 410 Q885 260 940 410 Z"/>
                     </g>
 
-                    <!-- Capa de neblina suave al fondo del sendero -->
                     <rect x="0" y="380" width="1440" height="300" fill="url(#distantMist)"/>
 
-                    <!-- Suelo del bosque con relieve natural -->
                     <path d="M0 600 Q380 565 720 595 T1440 585 L1440 900 L0 900 Z" fill="url(#forestFloor)"/>
                     <ellipse cx="720" cy="660" rx="580" ry="150" fill="url(#sunlitGrass)"/>
 
-                    <!-- Sendero de tierra que serpentea desde el frente hacia la luz del fondo -->
                     <path d="M525 900 C575 795, 650 740, 682 668 C702 622, 685 598, 706 575 C718 563, 734 563, 744 575 C762 598, 746 628, 774 675 C815 745, 895 800, 965 900 Z"
                           fill="url(#woodlandTrail)"/>
 
-                    <!-- Piedras naturales bordeando el camino (como en la referencia) -->
                     <g fill="#57534e" stroke="#292524" stroke-width="1.5">
                         <ellipse cx="565" cy="872" rx="24" ry="13"/>
                         <ellipse cx="605" cy="842" rx="18" ry="10" fill="#78716c"/>
@@ -635,7 +540,6 @@
                         <ellipse cx="695" cy="705" rx="12" ry="5" fill="#a8a29e" stroke="none"/>
                     </g>
 
-                    <!-- Troncos de plano medio (izquierda y derecha) -->
                     <g fill="#261710">
                         <rect x="295" y="0" width="44" height="690"/>
                         <rect x="365" y="0" width="34" height="670"/>
@@ -645,14 +549,9 @@
                         <rect x="1125" y="0" width="46" height="700"/>
                     </g>
 
-                    <!-- ÁRBOLES GRANDES DE PRIMER PLANO A LA IZQUIERDA -->
                     <g class="tree-sway-left">
-                        <!-- Tronco alto con luz dorada en el borde derecho -->
                         <path d="M62 900 L92 0 L152 0 L176 900 Z" fill="url(#pineTrunkLeft)"/>
-                        <!-- Vetado de corteza -->
                         <path d="M112 120 L108 420 M132 260 L138 640 M96 510 L92 820" stroke="#1f1108" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-
-                        <!-- Ramas de pino en capas con bordes soleados -->
                         <path d="M120 80 C240 95, 390 145, 520 195 C410 215, 270 195, 130 165 Z" fill="url(#pineFoliageDark)"/>
                         <path d="M145 125 C285 135, 435 170, 545 215 C445 225, 315 200, 155 175 Z" fill="url(#pineFoliageSunlit)"/>
                         <path d="M110 215 C255 230, 420 270, 560 325 C430 340, 275 315, 115 280 Z" fill="url(#pineFoliageDark)"/>
@@ -661,14 +560,9 @@
                         <path d="M0 310 C110 320, 230 355, 345 405 C235 420, 105 405, 0 385 Z" fill="url(#pineFoliageDark)"/>
                     </g>
 
-                    <!-- ÁRBOLES GRANDES DE PRIMER PLANO A LA DERECHA -->
                     <g class="tree-sway-right">
-                        <!-- Tronco alto robusto a la derecha con luz cálida en el borde izquierdo -->
                         <path d="M1248 900 L1278 0 L1358 0 L1392 900 Z" fill="url(#pineTrunkRight)"/>
-                        <!-- Vetado de corteza -->
                         <path d="M1302 90 L1296 460 M1332 220 L1338 690 M1315 520 L1310 850" stroke="#1a0e06" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
-
-                        <!-- Ramas de pino en capas con bordes soleados -->
                         <path d="M1310 70 C1170 90, 1020 140, 895 195 C1010 215, 1155 190, 1300 160 Z" fill="url(#pineFoliageDark)"/>
                         <path d="M1285 115 C1145 128, 995 168, 875 215 C985 225, 1120 198, 1275 172 Z" fill="url(#pineFoliageSunlit)"/>
                         <path d="M1320 215 C1175 230, 1010 275, 870 330 C1000 345, 1155 315, 1315 280 Z" fill="url(#pineFoliageDark)"/>
@@ -677,21 +571,17 @@
                         <path d="M1440 315 C1325 328, 1205 365, 1090 415 C1205 430, 1335 412, 1440 392 Z" fill="url(#pineFoliageDark)"/>
                     </g>
 
-                    <!-- Arbustos, helechos y flores silvestres en primer plano -->
                     <g>
-                        <!-- Arbustos iluminados a ambos lados del camino -->
                         <ellipse cx="265" cy="775" rx="145" ry="75" fill="#15803d"/>
                         <ellipse cx="360" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
                         <ellipse cx="1175" cy="775" rx="150" ry="78" fill="#15803d"/>
                         <ellipse cx="1075" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
 
-                        <!-- Helechos y vegetación de primer plano -->
                         <path d="M0 780 Q130 710 265 825 Q180 860 0 900 Z" fill="#14532d"/>
                         <path d="M40 815 Q165 755 295 865 Q195 890 40 900 Z" fill="#3f6212"/>
                         <path d="M1440 770 Q1305 700 1165 825 Q1255 860 1440 900 Z" fill="#14532d"/>
                         <path d="M1400 810 Q1275 750 1145 865 Q1245 890 1400 900 Z" fill="#3f6212"/>
 
-                        <!-- Pequeñas flores silvestres rosadas, blancas y amarillas -->
                         <g>
                             <circle cx="325" cy="755" r="5" fill="#f472b6"/>
                             <circle cx="342" cy="768" r="4.5" fill="#e879f9"/>
@@ -724,7 +614,7 @@
                     <span class="firefly" style="top: 30%; left: 34%; --dur: 6.9s; --glow: 2.1s; animation-delay: -2.9s;"></span>
                 </div>
 
-                <!-- Contenido principal de la portada (por encima del bosque y las luciérnagas) -->
+                <!-- Contenido principal de la portada -->
                 <div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center my-auto px-2">
 
                     <!-- Título Superior -->
@@ -801,7 +691,6 @@
              aria-labelledby="modal-howto-title"
              class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-white rounded-3xl border-4 border-sky-400 shadow-2xl max-w-lg w-full p-6 md:p-8 relative text-slate-800">
-                <!-- Botón X para cerrar -->
                 <button onclick="closeModal('modal-how-to-play')"
                         aria-label="Cerrar ventana de instrucciones"
                         data-speech="Cerrar ventana."
@@ -868,7 +757,6 @@
              aria-labelledby="modal-achievements-title"
              class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
             <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl max-w-2xl w-full p-6 md:p-8 relative text-slate-800 my-auto">
-                <!-- Botón X para cerrar -->
                 <button onclick="closeModal('modal-achievements')"
                         aria-label="Cerrar ventana de logros"
                         data-speech="Cerrar ventana de logros."
@@ -891,7 +779,6 @@
                     </p>
                 </div>
 
-                <!-- Contenedor donde se renderizan los 4 logros -->
                 <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
                     <!-- Dinámico por renderAchievementsModal() -->
                 </div>
@@ -905,35 +792,225 @@
         </div>
 
         <!-- =================================================================
-             PANTALLA 2: PRESENTACIÓN DE ZEUS (CONSERVADA INTACTA)
+             PANTALLA 2: PRESENTACIÓN DE ZEUS (#screen-welcome - MODIFICADA)
              ================================================================= -->
         <section id="screen-welcome" class="screen hidden w-full">
-            <div class="welcome-forest">
-                <div class="welcome-content text-center">
-                    <!-- PRESENTACIÓN DE ZEUS -->
-                    <h1 class="welcome-title speech-target">
-                        ¡Hola, soy Zeus!
-                    </h1>
+            <div class="cover-scene">
+                <!-- Haces de luz solar entre los árboles (mismo ambiente de bosque mágico) -->
+                <div class="sun-rays" aria-hidden="true"></div>
 
-                    <p class="welcome-message speech-target">
-                        Tengo discapacidad visual y me encanta aprender, jugar y descubrir el mundo.
-                    </p>
+                <!-- Mismo bosque clásico luminoso de la pantalla de inicio -->
+                <svg class="cover-landscape-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="0" y="0" width="1440" height="720" fill="url(#forestClearingGlow)"/>
 
-                    <!-- MENSAJE DE SUS COMPAÑEROS -->
-                    <p class="welcome-message speech-target">
-                        En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de camino!
-                    </p>
+                    <g opacity="0.45" fill="#1e463a">
+                        <rect x="535" y="180" width="16" height="440"/>
+                        <rect x="595" y="210" width="12" height="410"/>
+                        <rect x="650" y="240" width="10" height="380"/>
+                        <rect x="785" y="230" width="11" height="390"/>
+                        <rect x="845" y="195" width="15" height="425"/>
+                        <rect x="905" y="170" width="18" height="450"/>
+                        <path d="M510 420 Q560 280 610 420 Z"/>
+                        <path d="M830 410 Q885 260 940 410 Z"/>
+                    </g>
 
-                    <!-- PREGUNTA PRINCIPAL -->
-                    <h2 class="welcome-question speech-target">
-                        ¿CREES QUE PUEDES DESCUBRIR LO QUE NO SE VE?
-                    </h2>
+                    <rect x="0" y="380" width="1440" height="300" fill="url(#distantMist)"/>
 
-                    <!-- BOTÓN PARA COMENZAR -->
-                    <button onclick="goToScreen('screen-map')"
-                            class="welcome-start speech-target">
-                        ▶ ¡EMPECEMOS LA AVENTURA!
+                    <path d="M0 600 Q380 565 720 595 T1440 585 L1440 900 L0 900 Z" fill="url(#forestFloor)"/>
+                    <ellipse cx="720" cy="660" rx="580" ry="150" fill="url(#sunlitGrass)"/>
+
+                    <path d="M525 900 C575 795, 650 740, 682 668 C702 622, 685 598, 706 575 C718 563, 734 563, 744 575 C762 598, 746 628, 774 675 C815 745, 895 800, 965 900 Z"
+                          fill="url(#woodlandTrail)"/>
+
+                    <g fill="#57534e" stroke="#292524" stroke-width="1.5">
+                        <ellipse cx="565" cy="872" rx="24" ry="13"/>
+                        <ellipse cx="605" cy="842" rx="18" ry="10" fill="#78716c"/>
+                        <ellipse cx="635" cy="812" rx="14" ry="8"/>
+                        <ellipse cx="892" cy="868" rx="26" ry="14"/>
+                        <ellipse cx="852" cy="838" rx="20" ry="11" fill="#78716c"/>
+                        <ellipse cx="818" cy="810" rx="15" ry="8"/>
+                        <ellipse cx="722" cy="742" rx="16" ry="7" fill="#a8a29e" stroke="none"/>
+                        <ellipse cx="695" cy="705" rx="12" ry="5" fill="#a8a29e" stroke="none"/>
+                    </g>
+
+                    <g fill="#261710">
+                        <rect x="295" y="0" width="44" height="690"/>
+                        <rect x="365" y="0" width="34" height="670"/>
+                        <rect x="435" y="40" width="26" height="620" opacity="0.85"/>
+                        <rect x="975" y="30" width="28" height="630" opacity="0.85"/>
+                        <rect x="1045" y="0" width="38" height="675"/>
+                        <rect x="1125" y="0" width="46" height="700"/>
+                    </g>
+
+                    <g class="tree-sway-left">
+                        <path d="M62 900 L92 0 L152 0 L176 900 Z" fill="url(#pineTrunkLeft)"/>
+                        <path d="M112 120 L108 420 M132 260 L138 640 M96 510 L92 820" stroke="#1f1108" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                        <path d="M120 80 C240 95, 390 145, 520 195 C410 215, 270 195, 130 165 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M145 125 C285 135, 435 170, 545 215 C445 225, 315 200, 155 175 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M110 215 C255 230, 420 270, 560 325 C430 340, 275 315, 115 280 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M135 255 C270 265, 415 295, 535 340 C425 350, 290 325, 145 295 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M0 160 C95 175, 195 215, 295 265 C195 285, 85 270, 0 250 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M0 310 C110 320, 230 355, 345 405 C235 420, 105 405, 0 385 Z" fill="url(#pineFoliageDark)"/>
+                    </g>
+
+                    <g class="tree-sway-right">
+                        <path d="M1248 900 L1278 0 L1358 0 L1392 900 Z" fill="url(#pineTrunkRight)"/>
+                        <path d="M1302 90 L1296 460 M1332 220 L1338 690 M1315 520 L1310 850" stroke="#1a0e06" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M1310 70 C1170 90, 1020 140, 895 195 C1010 215, 1155 190, 1300 160 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M1285 115 C1145 128, 995 168, 875 215 C985 225, 1120 198, 1275 172 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1320 215 C1175 230, 1010 275, 870 330 C1000 345, 1155 315, 1315 280 Z" fill="url(#pineFoliageDark)"/>
+                        <path d="M1295 255 C1155 268, 1015 300, 895 345 C1005 355, 1140 328, 1285 298 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1440 165 C1335 180, 1225 220, 1125 270 C1230 290, 1345 275, 1440 255 Z" fill="url(#pineFoliageSunlit)"/>
+                        <path d="M1440 315 C1325 328, 1205 365, 1090 415 C1205 430, 1335 412, 1440 392 Z" fill="url(#pineFoliageDark)"/>
+                    </g>
+
+                    <g>
+                        <ellipse cx="265" cy="775" rx="145" ry="75" fill="#15803d"/>
+                        <ellipse cx="360" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
+                        <ellipse cx="1175" cy="775" rx="150" ry="78" fill="#15803d"/>
+                        <ellipse cx="1075" cy="795" rx="115" ry="60" fill="#4d7c0f"/>
+
+                        <path d="M0 780 Q130 710 265 825 Q180 860 0 900 Z" fill="#14532d"/>
+                        <path d="M40 815 Q165 755 295 865 Q195 890 40 900 Z" fill="#3f6212"/>
+                        <path d="M1440 770 Q1305 700 1165 825 Q1255 860 1440 900 Z" fill="#14532d"/>
+                        <path d="M1400 810 Q1275 750 1145 865 Q1245 890 1400 900 Z" fill="#3f6212"/>
+
+                        <g>
+                            <circle cx="325" cy="755" r="5" fill="#f472b6"/>
+                            <circle cx="342" cy="768" r="4.5" fill="#e879f9"/>
+                            <circle cx="312" cy="772" r="4" fill="#ffffff"/>
+                            <circle cx="435" cy="795" r="4.5" fill="#fde047"/>
+                            <circle cx="465" cy="815" r="4" fill="#ffffff"/>
+
+                            <circle cx="1095" cy="752" r="5" fill="#f472b6"/>
+                            <circle cx="1115" cy="766" r="4.5" fill="#e879f9"/>
+                            <circle cx="1078" cy="770" r="4" fill="#ffffff"/>
+                            <circle cx="985" cy="798" r="4.5" fill="#fde047"/>
+                            <circle cx="955" cy="818" r="4" fill="#ffffff"/>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Luciérnagas animadas del bosque -->
+                <div class="fireflies-layer" aria-hidden="true">
+                    <span class="firefly" style="top: 18%; left: 14%; --dur: 7.2s; --glow: 2.1s;"></span>
+                    <span class="firefly" style="top: 28%; left: 82%; --dur: 8.5s; --glow: 2.8s; animation-delay: -1.5s;"></span>
+                    <span class="firefly" style="top: 42%; left: 22%; --dur: 6.8s; --glow: 2.3s; animation-delay: -3s;"></span>
+                    <span class="firefly" style="top: 35%; left: 74%; --dur: 9.1s; --glow: 2.6s; animation-delay: -2.2s;"></span>
+                    <span class="firefly" style="top: 56%; left: 12%; --dur: 7.6s; --glow: 1.9s; animation-delay: -4s;"></span>
+                    <span class="firefly" style="top: 62%; left: 86%; --dur: 8.2s; --glow: 2.4s; animation-delay: -0.8s;"></span>
+                    <span class="firefly" style="top: 72%; left: 28%; --dur: 6.5s; --glow: 2.2s; animation-delay: -2.7s;"></span>
+                    <span class="firefly" style="top: 68%; left: 70%; --dur: 7.9s; --glow: 2.7s; animation-delay: -3.5s;"></span>
+                    <span class="firefly" style="top: 22%; left: 48%; --dur: 8.8s; --glow: 2.5s; animation-delay: -1.1s;"></span>
+                    <span class="firefly" style="top: 48%; left: 56%; --dur: 7.4s; --glow: 2.0s; animation-delay: -4.2s;"></span>
+                    <span class="firefly" style="top: 78%; left: 52%; --dur: 8.0s; --glow: 2.9s; animation-delay: -1.9s;"></span>
+                    <span class="firefly" style="top: 30%; left: 34%; --dur: 6.9s; --glow: 2.1s; animation-delay: -2.9s;"></span>
+                </div>
+
+                <!-- FLECHA VISIBLE PARA REGRESAR A LA PORTADA (Superior Izquierda) -->
+                <div class="fixed top-3 left-3 z-50">
+                    <button id="btn-back-to-cover"
+                            onclick="goToScreen('screen-cover')"
+                            aria-label="Regresar a la portada"
+                            data-speech="Flecha para regresar a la portada principal."
+                            class="speech-target btn-secondary-pill py-2.5 px-4 md:py-3 md:px-5 rounded-full text-sky-950 font-extrabold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+                        <span class="text-lg md:text-xl leading-none" aria-hidden="true">⬅️</span>
+                        <span>Portada</span>
                     </button>
+                </div>
+
+                <!-- CONTENIDO PRINCIPAL DE LA PANTALLA 2 -->
+                <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center my-auto px-2">
+
+                    <!-- Encabezado de saludo -->
+                    <header class="mb-4 md:mb-5">
+                        <h1 tabindex="0"
+                            data-speech="¡Hola! Soy Zeus."
+                            class="speech-target adventure-title text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight select-none">
+                            ¡Hola! Soy Zeus.
+                        </h1>
+                    </header>
+
+                    <!-- Bloque central: Espacio reservado para imagen de Zeus saludando + Tarjeta de presentación -->
+                    <div class="w-full flex flex-col md:flex-row items-center justify-center gap-5 md:gap-7 mb-5 md:mb-6">
+
+                        <!-- ESPACIO RESERVADO INTERACTIVO PARA LA IMAGEN DE ZEUS SALUDANDO -->
+                        <!-- Nota: Cuando tengas tu imagen lista (por ejemplo 'zeus-saludando.png'),
+                             colócala en el atributo src del <img> dentro de este botón. -->
+                        <div class="flex flex-col items-center shrink-0">
+                            <button id="zeus-avatar-trigger"
+                                    type="button"
+                                    onclick="toggleZeusVoice()"
+                                    aria-label="Toca a Zeus para escuchar su presentación con su voz"
+                                    data-speech="Espacio de Zeus saludando. Tócalo para escuchar la presentación con la voz de Zeus."
+                                    class="zeus-portrait-slot w-48 h-48 sm:w-56 sm:h-56 md:w-60 md:h-60 rounded-3xl p-3 flex flex-col items-center justify-center cursor-pointer overflow-hidden relative">
+
+                                <!-- Imagen de Zeus saludando (coloca aquí tu archivo cuando esté listo) -->
+                                <img id="zeus-waving-img"
+                                     src=""
+                                     alt="Zeus saludando con una sonrisa"
+                                     onload="this.classList.remove('hidden'); document.getElementById('zeus-placeholder-box').classList.add('hidden');"
+                                     onerror="this.classList.add('hidden'); document.getElementById('zeus-placeholder-box').classList.remove('hidden');"
+                                     class="hidden w-full h-full object-contain rounded-2xl">
+
+                                <!-- Marcador limpio mientras colocas la imagen de Zeus saludando -->
+                                <div id="zeus-placeholder-box"
+                                     class="w-full h-full rounded-2xl border-3 border-dashed border-sky-400 bg-sky-50/90 flex flex-col items-center justify-center p-3 text-center">
+                                    <span class="text-4xl mb-1.5" aria-hidden="true">👋👦🏻</span>
+                                    <span class="text-xs sm:text-sm font-extrabold text-blue-900 leading-snug">
+                                        Espacio reservado para Zeus saludando
+                                    </span>
+                                    <span class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold shadow">
+                                        🔊 Toca para escuchar a Zeus
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- Indicador visual cuando Zeus está hablando -->
+                            <div id="zeus-speaking-indicator"
+                                 aria-live="polite"
+                                 class="mt-2 px-3.5 py-1 rounded-full bg-white/95 border-2 border-sky-400 shadow text-xs font-extrabold text-blue-900 flex items-center gap-2">
+                                <span id="zeus-waves" class="hidden items-center gap-1" aria-hidden="true">
+                                    <span class="sound-wave-bar"></span>
+                                    <span class="sound-wave-bar"></span>
+                                    <span class="sound-wave-bar"></span>
+                                </span>
+                                <span id="zeus-voice-status">👆 Toca a Zeus para oír su voz</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta con el texto exacto de presentación de Zeus -->
+                        <div tabindex="0"
+                             data-speech="¡Hola! Soy Zeus. Tengo discapacidad visual y me encanta explorar el mundo. En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de aventuras!"
+                             class="speech-target zeus-dialogue-card rounded-3xl p-5 sm:p-6 md:p-7 text-left max-w-xl">
+                            <p class="text-lg sm:text-xl md:text-2xl font-extrabold text-blue-900 mb-2">
+                                ¡Hola! Soy Zeus.
+                            </p>
+                            <p class="text-base sm:text-lg md:text-xl font-semibold text-slate-700 leading-relaxed">
+                                Tengo discapacidad visual y me encanta explorar el mundo. En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de aventuras!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta motivadora debajo de la presentación -->
+                    <div class="w-full max-w-2xl mb-5 md:mb-6">
+                        <h2 tabindex="0"
+                            data-speech="¿Estás listo para descubrir todo lo que podemos lograr juntos?"
+                            class="speech-target zeus-question-banner rounded-3xl py-3.5 px-5 sm:py-4 sm:px-7 text-lg sm:text-xl md:text-2xl font-extrabold leading-snug">
+                            ¿Estás listo para descubrir todo lo que podemos lograr juntos?
+                        </h2>
+                    </div>
+
+                    <!-- Botón Principal con el mismo diseño de la portada -->
+                    <div class="w-full max-w-md mb-2">
+                        <button id="btn-begin-adventure"
+                                onclick="goToScreen('screen-map')"
+                                data-speech="Botón ¡Empieza la aventura! Oprímelo para ir al mapa de niveles."
+                                class="speech-target btn-mission-primary w-full py-4 px-6 md:py-5 md:px-8 rounded-full text-white font-extrabold text-lg sm:text-xl md:text-2xl tracking-wide uppercase cursor-pointer">
+                            ¡EMPIEZA LA AVENTURA!
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -1120,7 +1197,6 @@
                 <h2 class="text-2xl font-bold text-slate-800 mb-2 speech-target">👂 Escucha con atención</h2>
                 <p class="text-slate-600 mb-6 speech-target">Reproduce el sonido y descubre de qué se trata</p>
 
-                <!-- BOTÓN REPRODUCIR SONIDO -->
                 <div class="mb-8">
                     <button onclick="playCurrentAudio()" class="speech-target bg-amber-500 hover:bg-amber-600 text-white font-bold text-xl px-8 py-5 rounded-2xl shadow-xl transition transform hover:scale-105 inline-flex items-center gap-3 cursor-pointer">
                         <span class="text-3xl">🔊</span>
@@ -1161,12 +1237,10 @@
                     <p class="text-xs text-slate-600 speech-target">Recoge todos los bastones blancos 🦯, evita las piedras 🪨 y llega a la Escuela 🏫</p>
                 </div>
 
-                <!-- CANVAS DEL MINIJUEGO -->
                 <div class="relative w-full flex justify-center mb-4">
                     <canvas id="gameCanvas" width="400" height="300" class="bg-emerald-50 rounded-2xl border-4 border-pink-300 shadow-inner w-full max-w-[400px] h-[300px] touch-none"></canvas>
                 </div>
 
-                <!-- CONTROLES TÁCTILES GRANDES PARA CELULAR Y COMPUTADORA -->
                 <div class="grid grid-cols-3 gap-2 max-w-[280px] mx-auto">
                     <div></div>
                     <button ontouchstart="setMove('up')" onmousedown="setMove('up')" class="speech-target bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white font-bold p-4 rounded-2xl shadow-md text-2xl flex items-center justify-center cursor-pointer">⬆️</button>
@@ -1185,7 +1259,6 @@
             <div class="glass-panel rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto">
                 <span class="text-6xl mb-4 block">🎉</span>
                 
-                <!-- ESPACIO PARA IMAGEN DE ZEUS LLEGANDO A LA ESCUELA -->
                 <div class="my-4 flex justify-center">
                     <img src="escuela.png"
                          alt="Zeus llegando a la escuela con su perro guía"
@@ -1218,9 +1291,135 @@
         let unlockedLevel = 1;
         let accessibilityActive = false;
         let speechRate = 1.0;
+        let zeusIsSpeaking = false;
 
         // =================================================================
-        // ESTRUCTURA PREPARADA PARA LOS 4 LOGROS (DESACOPLADA PARA CONECTAR DESPUÉS)
+        // VOZ DE PERSONAJE: ZEUS (INFANTIL MASCULINA EN ESPAÑOL LATINOAMERICANO)
+        // =================================================================
+        const ZEUS_INTRO_SCRIPT = "¡Hola! Soy Zeus. Tengo discapacidad visual y me encanta explorar el mundo. En esta aventura no estaré solo: me acompañan mi fiel perro guía y mi bastón, ¡mis grandes compañeros de aventuras!";
+
+        // Precargar voces del navegador para elegir la mejor voz masculina infantil en español latino
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        function getZeusChildVoice() {
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+
+            // Filtrar voces en español
+            const spanishVoices = voices.filter(v =>
+                v.lang && v.lang.toLowerCase().startsWith('es')
+            );
+            const pool = spanishVoices.length ? spanishVoices : voices;
+
+            // Prioridad 1: voces en español latinoamericano (es-MX, es-419, es-US, es-AR, es-CO, etc.)
+            const latamVoices = pool.filter(v => {
+                const lang = v.lang.toLowerCase();
+                return lang.includes('mx') || lang.includes('419') || lang.includes('us') ||
+                       lang.includes('ar') || lang.includes('co') || lang.includes('cl') || lang.includes('pe');
+            });
+            const searchPool = latamVoices.length ? latamVoices : pool;
+
+            // Nombres habituales de voces masculinas / juveniles en navegadores (Edge/Chrome/Android/iOS)
+            const maleHints = [
+                'jorge', 'diego', 'carlos', 'juan', 'alonso', 'raul', 'raúl',
+                'pablo', 'tomas', 'tomás', 'mateo', 'lucas', 'andres', 'andrés',
+                'rodrigo', 'sebastian', 'sebastián', 'emilio', 'luis', 'miguel',
+                'male', 'hombre', 'niño', 'boy', 'child', 'kid'
+            ];
+            const femaleHints = [
+                'sabina', 'paulina', 'dalia', 'monica', 'mónica', 'helena',
+                'laura', 'elvira', 'lucia', 'lucía', 'sofia', 'sofía', 'camila',
+                'valeria', 'ximena', 'paloma', 'female', 'mujer', 'niña', 'girl'
+            ];
+
+            // Buscar voz masculina en Latinoamérica primero, luego en cualquier español
+            let chosen = searchPool.find(v => {
+                const name = v.name.toLowerCase();
+                return maleHints.some(h => name.includes(h)) && !femaleHints.some(f => name.includes(f));
+            });
+
+            if (!chosen) {
+                chosen = pool.find(v => {
+                    const name = v.name.toLowerCase();
+                    return maleHints.some(h => name.includes(h)) && !femaleHints.some(f => name.includes(f));
+                });
+            }
+
+            // Si no hay etiqueta explícita de género, evitar voces claramente femeninas
+            if (!chosen) {
+                chosen = searchPool.find(v => !femaleHints.some(f => v.name.toLowerCase().includes(f)));
+            }
+
+            return chosen || searchPool[0] || null;
+        }
+
+        function setZeusSpeakingUI(isSpeaking) {
+            zeusIsSpeaking = isSpeaking;
+            const avatarBtn = document.getElementById('zeus-avatar-trigger');
+            const waves = document.getElementById('zeus-waves');
+            const statusText = document.getElementById('zeus-voice-status');
+
+            if (!avatarBtn || !waves || !statusText) return;
+
+            if (isSpeaking) {
+                avatarBtn.classList.add('zeus-speaking');
+                waves.classList.remove('hidden');
+                waves.classList.add('inline-flex');
+                statusText.innerText = "Zeus está hablando... (toca para reiniciar)";
+            } else {
+                avatarBtn.classList.remove('zeus-speaking');
+                waves.classList.add('hidden');
+                waves.classList.remove('inline-flex');
+                statusText.innerText = "👆 Toca a Zeus para oír su voz";
+            }
+        }
+
+        function stopZeusVoice() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            setZeusSpeakingUI(false);
+        }
+
+        function toggleZeusVoice() {
+            if (!('speechSynthesis' in window)) return;
+
+            // Si ya estaba hablando, detener la lectura anterior y comenzar de nuevo
+            window.speechSynthesis.cancel();
+            setZeusSpeakingUI(false);
+
+            setTimeout(() => {
+                const utterance = new SpeechSynthesisUtterance(ZEUS_INTRO_SCRIPT);
+                const selectedVoice = getZeusChildVoice();
+
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                    utterance.lang = selectedVoice.lang;
+                } else {
+                    utterance.lang = 'es-MX';
+                }
+
+                // Tono ligeramente más agudo (1.28) y ritmo alegre/cálido (1.03) para simular voz de niño
+                utterance.pitch = 1.28;
+                utterance.rate = 1.03;
+                utterance.volume = 1.0;
+
+                utterance.onstart = () => setZeusSpeakingUI(true);
+                utterance.onend = () => setZeusSpeakingUI(false);
+                utterance.onerror = () => setZeusSpeakingUI(false);
+
+                setZeusSpeakingUI(true);
+                window.speechSynthesis.speak(utterance);
+            }, 60);
+        }
+
+        // =================================================================
+        // ESTRUCTURA PREPARADA PARA LOS 4 LOGROS
         // =================================================================
         const ACHIEVEMENTS_CONFIG = [
             {
@@ -1228,28 +1427,28 @@
                 title: '¡Brújula de descubrimientos!',
                 conditionText: 'Se desbloquea al completar los niveles 1 y 2.',
                 description: 'Has superado tus primeras dos aventuras. ¡Tu camino apenas comienza!',
-                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 1 más adelante
+                badgeImage: ''
             },
             {
                 id: 'logro-2',
                 title: '¡Más allá de los sentidos!',
                 conditionText: 'Se desbloquea al completar los niveles 4 y 5.',
                 description: 'Has demostrado que existen muchas formas de explorar y descubrir el mundo.',
-                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 2 más adelante
+                badgeImage: ''
             },
             {
                 id: 'logro-3',
                 title: '¡Leyenda de Guía Tu Camino!',
                 conditionText: 'Se desbloquea al completar los siete niveles.',
                 description: '¡Lo conseguiste! Completaste los siete niveles y te convertiste en un gran explorador.',
-                badgeImage: '' // <-- Aquí agregaremos la ruta de la insignia 3 más adelante
+                badgeImage: ''
             },
             {
                 id: 'logro-4',
                 title: '¡Héroe fuera del juego!',
                 conditionText: 'Desafío especial de inclusión en la vida cotidiana.',
                 description: 'Hay aventuras que no terminan cuando apagas el juego… ¿te atreves a descubrir cómo desbloquear este logro?',
-                badgeImage: '', // <-- Aquí agregaremos la ruta de la insignia 4 más adelante
+                badgeImage: '',
                 isSpecial: true
             }
         ];
@@ -1325,7 +1524,6 @@
             }
         }
 
-        // Cerrar modales o panel de accesibilidad con tecla Escape
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 ['modal-how-to-play', 'modal-achievements'].forEach(id => {
@@ -1340,9 +1538,12 @@
         });
 
         // =================================================================
-        // NAVEGACIÓN ENTRE PANTALLAS (SIN ALTERAR PANTALLAS EXISTENTES)
+        // NAVEGACIÓN ENTRE PANTALLAS
         // =================================================================
         function goToScreen(screenId) {
+            // Detener la voz de Zeus si estaba hablando al cambiar de pantalla
+            stopZeusVoice();
+
             // Detener el sonido del Nivel 4 al cambiar de pantalla
             if (currentAudio) {
                 currentAudio.pause();
@@ -1353,7 +1554,6 @@
             document.getElementById(screenId).classList.remove('hidden');
             window.scrollTo(0, 0);
 
-            // Special initializations per screen
             if (screenId === 'screen-map') {
                 updateMapBadges();
             } else if (screenId === 'screen-level-1') {
@@ -1397,6 +1597,7 @@
                 speakText("Lectura por voz activada.");
             } else {
                 window.speechSynthesis.cancel();
+                setZeusSpeakingUI(false);
                 btnText.innerText = "Activar lectura por voz";
                 icon.innerText = "🔈";
                 dot.classList.add('hidden');
@@ -1435,6 +1636,7 @@
         function speakText(text) {
             if (!accessibilityActive || !text) return;
             window.speechSynthesis.cancel();
+            setZeusSpeakingUI(false);
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'es-ES';
             utterance.rate = speechRate;
@@ -1451,9 +1653,9 @@
             setTimeout(() => {
                 const activeScreen = document.querySelector('.screen:not(.hidden)');
                 if (!activeScreen) return;
-                // En la portada principal no se adelanta ninguna presentación automática;
-                // solo se leen los elementos cuando el usuario los toca, pasa el cursor o enfoca.
-                if (activeScreen.id === 'screen-cover') return;
+                // En la portada y en la presentación de Zeus no se dispara lectura automática
+                // para no mezclar narración con la voz propia de Zeus.
+                if (activeScreen.id === 'screen-cover' || activeScreen.id === 'screen-welcome') return;
 
                 const targets = activeScreen.querySelectorAll('.speech-target');
                 let combinedText = "";
@@ -1462,9 +1664,10 @@
             }, 300);
         }
 
-        // Lectura al hacer clic / tocar
+        // Lectura al hacer clic / tocar (excepto al tocar el avatar de Zeus, que usa su propia voz)
         document.addEventListener('click', (e) => {
             if (!accessibilityActive) return;
+            if (e.target.closest('#zeus-avatar-trigger')) return;
             const target = e.target.closest('[data-speech], .speech-target, button, h1, h2, h3, p');
             const text = getElementSpeechText(target);
             if (text) speakText(text);
@@ -1478,7 +1681,7 @@
             if (text) speakText(text);
         });
 
-        // Lectura suave al pasar el mouse en la portada y modales
+        // Lectura suave al pasar el mouse
         let lastHoveredTarget = null;
         document.addEventListener('mouseover', (e) => {
             if (!accessibilityActive) return;
