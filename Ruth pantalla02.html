@@ -631,25 +631,32 @@
                             <path d="M 110 110 C 260 60, 320 200, 480 140 C 640 80, 720 190, 870 130 C 940 230, 820 330, 660 300 C 500 270, 360 350, 210 320 C 120 380, 260 475, 500 465 C 680 458, 790 465, 880 455"
                                   fill="none" stroke="#fef9c3" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round"/>
 
-                            <!-- OBSTÁCULOS AMBIENTALES (Barreras físicas del entorno) -->
-                            <g transform="translate(295, 165)">
-                                <ellipse cx="0" cy="0" rx="22" ry="13" fill="#64748b" stroke="#334155" stroke-width="2"/>
-                                <ellipse cx="18" cy="6" rx="14" ry="9" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-                            </g>
-                            <g transform="translate(690, 175) rotate(-18)">
-                                <rect x="-32" y="-5" width="64" height="10" rx="5" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-                                <line x1="10" y1="-4" x2="24" y2="-16" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                                <circle cx="26" cy="-17" r="6" fill="#22c55e"/>
-                            </g>
-                            <g transform="translate(460, 315)">
-                                <ellipse cx="0" cy="0" rx="28" ry="12" fill="#451a03" stroke="#78350f" stroke-width="3"/>
-                                <ellipse cx="0" cy="2" rx="18" ry="6" fill="#290f02"/>
-                            </g>
-                            <g transform="translate(360, 445)">
-                                <ellipse cx="0" cy="0" rx="19" ry="11" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
-                                <rect x="24" y="-6" width="44" height="8" rx="4" fill="#78350f" transform="rotate(15)"/>
-                            </g>
-                        </svg>
+                            <!-- OBSTÁCULOS AMBIENTALES VISIBLES EN EL SENDERO -->
+<!-- Piedras -->
+<g transform="translate(295, 165)">
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#64748b" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="18" cy="6" rx="14" ry="9" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+</g>
+
+<!-- Rama -->
+<g transform="translate(690, 175) rotate(-18)">
+    <rect x="-32" y="-5" width="64" height="10" rx="5" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+    <line x1="10" y1="-4" x2="24" y2="-16" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="26" cy="-17" r="6" fill="#22c55e"/>
+</g>
+
+<!-- Bache -->
+<g transform="translate(460, 315)">
+    <ellipse cx="0" cy="0" rx="28" ry="12" fill="#451a03" stroke="#78350f" stroke-width="3"/>
+    <ellipse cx="0" cy="2" rx="18" ry="6" fill="#290f02"/>
+</g>
+
+<!-- Piedra y rama -->
+<g transform="translate(360, 445)">
+    <ellipse cx="0" cy="0" rx="19" ry="11" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+    <rect x="24" y="-6" width="44" height="8" rx="4" fill="#78350f" transform="rotate(15)"/>
+</g>
+</svg>
 
                         <!-- Estaciones Circulares Posicionadas sobre el Mapa -->
                         <div id="map-stations-container"
