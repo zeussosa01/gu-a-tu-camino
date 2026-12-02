@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -1311,7 +1311,7 @@ function readCurrentScreenContent() {
             if (slot) slot.classList.add('speaking-glow');
 
          const farewellMsg = '¡Lo lograste! Has recorrido Guía Tu Camino y aprendido que la inclusión también se construye con nuestras acciones. ¡Pero la aventura de aprender no termina aquí! También puedes continuar aprendiendo en la Mochila de aprendizajes que encontrarás aquí abajo, con videos y recursos para seguir construyendo un mundo más accesible.';
-           speakText(farewellMsg, false);
+           speakText(farewellMsg, true);
 
             setTimeout(() => {
                 if (slot) slot.classList.remove('speaking-glow');
@@ -1570,26 +1570,29 @@ function readCurrentScreenContent() {
             document.getElementById('did-you-know-emoji').textContent = data.didYouKnow.emoji;
             document.getElementById('did-you-know-text').textContent = data.didYouKnow.text;
 
-            const continueBtn = document.getElementById('btn-continue-adventure');
-            if (levelNum === 7) {
-                continueBtn.innerHTML = '<span>Ir a la Despedida de Zeus</span><span>🎉</span>';
-                continueBtn.setAttribute('data-speech', 'Botón Ir a la Despedida de Zeus y Mochila de Aprendizajes.');
-            } else {
-                continueBtn.innerHTML = '<span>Continuar Aventura</span><span>➡️</span>';
-                continueBtn.setAttribute('data-speech', 'Botón Continuar Aventura. Regresa al mapa para abrir el siguiente nivel.');
-            }
+          const continueBtn = document.getElementById('btn-continue-adventure');
 
-            showScreen('screen-badge-fact');
-            speakText(`¡Felicidades! Has ganado la ${data.badge.name}. ${data.badge.desc}. ¿Sabías que? ${data.didYouKnow.text}`);
-        }
+if (levelNum === 7) {
+    continueBtn.innerHTML = '<span>Ir a la Despedida de Zeus</span><span>🎉</span>';
+    continueBtn.setAttribute('data-speech', 'Botón Ir a la Despedida de Zeus y Mochila de Aprendizajes.');
+} else {
+    continueBtn.innerHTML = '<span>Continuar Aventura</span><span>➡️</span>';
+    continueBtn.setAttribute('data-speech', 'Botón Continuar Aventura. Regresa al mapa para abrir el siguiente nivel.');
+}
 
-        function continueAfterBadge() {
-            if (activeLevel === 7) {
-                showScreen('screen-ending');
-            } else {
-                showScreen('screen-map');
-            }
-        }
+showScreen('screen-badge-fact');
+speakText(`¡Felicidades! Has ganado la ${data.badge.name}. ${data.badge.desc}. ¿Sabías que? ${data.didYouKnow.text}`);
+}
+
+function continueAfterBadge() {
+    if (activeLevel === 7) {
+        showScreen('screen-ending');
+    } else {
+        showScreen('screen-map');
+    }
+}
+        
+        
 
         /* ---------------------------------------------------------------------
            NIVEL 1: CONOCE A ZEUS (Conservado)
