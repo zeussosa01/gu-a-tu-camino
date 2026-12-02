@@ -2381,35 +2381,10 @@ function readCurrentScreenContent() {
             const totalCorrect = items.filter(i => i.hasBraille).length;
 
             container.innerHTML = `
-                <!-- PASO 1: ILUSTRACIÓN DE LOUIS BRAILLE QUE HABLA AL TOCARLA -->
-                <div class="bg-gradient-to-r from-purple-50 to-sky-50 border-3 border-purple-300 rounded-3xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center gap-4">
-                    <button id="louis-braille-btn"
-                            type="button"
-                            aria-label="Ilustración de Louis Braille. Toca la imagen para escuchar la explicación de Zeus."
-                            data-speech="Ilustración de Louis Braille. Toca esta imagen para escuchar la explicación de Zeus sobre quién creó el sistema braille."
-                            class="zeus-portrait-slot rounded-3xl p-2.5 shrink-0 cursor-pointer hover:scale-105 transition flex flex-col items-center">
-                        <!-- Ilustración animada y amigable de Louis Braille -->
-                        <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-32 sm:h-32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="70" cy="70" r="64" fill="#e0f2fe"/>
-                            <!-- Traje clásico amigable del siglo XIX -->
-                            <path d="M30 132 C30 96 110 96 110 132 Z" fill="#1e3a8a"/>
-                            <polygon points="70,96 58,118 82,118" fill="#ffffff"/>
-                            <path d="M62 102 L70 112 L78 102" stroke="#38bdf8" stroke-width="3" fill="none"/>
-                            <!-- Rostro amigable de Louis Braille -->
-                            <circle cx="70" cy="64" r="26" fill="#fed7aa"/>
-                            <!-- Cabello castaño ondulado -->
-                            <path d="M44 60 C42 34 98 34 96 60 C92 46 48 46 44 60 Z" fill="#5c3a21"/>
-                            <circle cx="46" cy="54" r="7" fill="#5c3a21"/>
-                            <circle cx="94" cy="54" r="7" fill="#5c3a21"/>
-                            <!-- Ojos y sonrisa cálida -->
-                            <circle cx="61" cy="62" r="2.6" fill="#1e293b"/>
-                            <circle cx="79" cy="62" r="2.6" fill="#1e293b"/>
-                            <path d="M61 73 Q70 81 79 73" stroke="#9a3412" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-                            <!-- Pequeño libro con puntos braille en su mano -->
-                            <rect x="44" y="106" width="52" height="24" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-                            <circle cx="56" cy="115" r="2" fill="#1e3a8a"/><circle cx="62" cy="115" r="2" fill="#1e3a8a"/>
-                            <circle cx="76" cy="115" r="2" fill="#1e3a8a"/><circle cx="82" cy="121" r="2" fill="#1e3a8a"/>
-                        </svg>
+                <!-- Fotografía real de Louis Braille -->
+<img src="louis_braille.jpg"
+     alt="Fotografía histórica de Louis Braille"
+     class="w-28 h-28 sm:w-32 sm:h-32 object-cover rounded-2xl">
                         <span class="mt-1 bg-purple-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full">
                             👆 Toca a Louis Braille
                         </span>
